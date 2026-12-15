@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>À la réception de l'hôtel · 酒店订房 B1 口语训练 · v2.1</title>
+<style>
+:root{
+  --ink:#2b2b2b; --sub:#6b7280; --line:#e5e7eb;
+  --accent:#3556c4; --accent-soft:#eef4ff;
+  --amber:#b45309; --amber-bg:#fffbeb; --amber-bd:#f5c98a;
+  --red:#b42318; --red-bg:#fef2f2; --red-bd:#f3b6b6;
+  --green:#166534; --green-bg:#f0fdf4; --green-bd:#a7dcb4;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:"Segoe UI","Microsoft YaHei",sans-serif;background:#ece9e2;color:var(--ink);height:100vh;overflow:hidden;}
+/* ---------- 场景 ---------- */
+#scene{position:relative;width:100%;height:100%;background:linear-gradient(180deg,#d9cbb4 0%,#e8ddc9 48%,#c9b892 49%,#b6a37c 100%);overflow:hidden;}
+/* 开场进入：场景柔和淡入，避免瞬间硬切 */
+#scene.enter{animation:sceneIn 1.1s ease both;}
+@keyframes sceneIn{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:scale(1)}}
+#scene::before{content:"";position:absolute;top:0;left:0;right:0;height:48%;
+  background:
+   radial-gradient(circle at 12% 20%, rgba(255,255,255,.55) 0 34px, transparent 40px),
+   radial-gradient(circle at 22% 10%, rgba(255,255,255,.4) 0 18px, transparent 24px),
+   radial-gradient(circle at 85% 18%, rgba(255,255,255,.5) 0 30px, transparent 36px),
+   radial-gradient(circle at 70% 8%, rgba(255,255,255,.35) 0 16px, transparent 20px),
+   repeating-linear-gradient(90deg,#b99a6b 0 160px,#c4a677 160px 320px);}
+#scene::after{content:"";position:absolute;top:41%;left:0;right:0;height:8%;background:#7a5c3e;box-shadow:0 4px 0 #5f472e;}
+#desk{position:absolute;bottom:44%;left:0;right:0;height:9%;background:linear-gradient(180deg,#8a6a48,#6f5438);border-top:5px solid #a98a63;z-index:2;}
+#clock{position:absolute;top:9%;left:50%;transform:translateX(-50%);background:#fff;border:4px solid #7a5c3e;border-radius:12px;padding:6px 24px;font-size:16px;font-weight:800;color:#7a5c3e;z-index:3;letter-spacing:1.5px;}
+#bell{position:absolute;bottom:45%;left:26%;font-size:44px;z-index:3;filter:drop-shadow(0 3px 3px rgba(0,0,0,.25));}
+/* ---------- 立绘（放大居中偏左） ---------- */
+#sprite{position:absolute;bottom:42%;left:8%;height:52%;z-index:4;filter:drop-shadow(0 8px 10px rgba(0,0,0,.3));transition:transform .25s;}
+#sprite.talk{animation:bob 1.8s ease-in-out infinite;}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+#nameplate{position:absolute;bottom:40%;left:16%;z-index:5;background:#fff;border:3px solid #7a5c3e;border-radius:10px;padding:5px 16px;font-size:16px;font-weight:800;color:#7a5c3e;box-shadow:0 3px 8px rgba(0,0,0,.15);}
+/* ---------- 顶栏 ---------- */
+#hud{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:14px;padding:10px 18px;background:rgba(255,255,255,.94);border-bottom:2px solid var(--line);}
+#hud .title{font-weight:800;font-size:17px;color:var(--accent);}
+#steps{display:flex;gap:6px;flex:1;}
+#steps .st{flex:1;height:10px;border-radius:99px;background:#e5e7eb;transition:background .3s;}
+#steps .st.done{background:var(--accent);}
+#steps .st.cur{background:#7ea0e8;}
+#hud button{font-size:13px;border:2px solid var(--accent);color:var(--accent);background:#fff;border-radius:99px;padding:5px 14px;cursor:pointer;font-weight:800;}
+#hud button:hover{background:var(--accent-soft);}
+#hud button.off{border-color:#d1d5db;color:#9ca3af;}
+/* ---------- 手机弹窗（限制卡，更大） ---------- */
+#cards{position:absolute;top:64px;right:18px;width:330px;max-height:50%;overflow-y:auto;z-index:15;display:flex;flex-direction:column;gap:12px;}
+.card{border-radius:16px;padding:16px 18px;font-size:15.5px;line-height:1.6;box-shadow:0 8px 24px rgba(0,0,0,.2);animation:slidein .45s ease;border:3px solid;}
+@keyframes slidein{from{transform:translateX(120%);opacity:0}to{transform:none;opacity:1}}
+.card .ct{font-size:11.5px;font-weight:800;letter-spacing:1px;margin-bottom:6px;}
+.card.limit{background:var(--red-bg);border-color:var(--red-bd);color:var(--red);}
+.card.choice{background:var(--amber-bg);border-color:var(--amber-bd);color:var(--ink);}
+.card.choice .ct{color:var(--amber);}
+.card .sol{display:block;width:100%;text-align:left;margin-top:10px;border:2px solid var(--amber-bd);background:#fff;border-radius:10px;padding:10px 12px;cursor:pointer;font-size:14px;line-height:1.5;}
+.card .sol:hover{background:var(--amber-bg);}
+.card .sol b{color:var(--amber);}
+/* ---------- 对话框（放大占满下半屏） ---------- */
+#dialog{position:absolute;left:0;right:0;bottom:0;height:44%;z-index:10;background:linear-gradient(180deg,rgba(253,246,233,.82) 0%,rgba(246,234,210,.78) 100%);backdrop-filter:blur(6px);border-top:6px solid rgba(122,92,62,.75);display:flex;flex-direction:column;padding:16px 24px 14px;box-shadow:0 -6px 30px rgba(0,0,0,.18);}
+#dialog::before{content:"";position:absolute;top:-6px;left:0;right:0;height:6px;background:repeating-linear-gradient(90deg,#a98a63 0 40px,#8a6a48 40px 80px);}
+#log{flex:1;overflow-y:auto;padding-right:8px;}
+.line{margin:9px 0;display:flex;flex-direction:column;}
+.line.history{display:none;}
+.line.history.showAll{display:flex;}
+.line .w{font-size:12.5px;color:#8a6a48;margin-bottom:3px;font-weight:700;}
+.bub{max-width:86%;padding:13px 19px;border-radius:13px;font-size:22px;line-height:1.65;}
+.line.ai .bub{background:rgba(255,255,255,.86);border:2.5px solid #d8c9ab;border-top-left-radius:4px;align-self:flex-start;box-shadow:0 2px 6px rgba(122,92,62,.08);}
+.line.stu .bub{background:rgba(255,243,224,.88);border:2.5px solid #e5b887;border-top-right-radius:4px;align-self:flex-end;box-shadow:0 2px 6px rgba(122,92,62,.08);}
+.line .zh{font-size:15px;color:#8a6a48;margin-top:3px;}
+.line.ai .zh{align-self:flex-start;}
+.line.stu .zh{align-self:flex-end;}
+.line.sys .bub{background:#f3ecdd;border:2px dashed #c9b892;font-size:15px;color:#6b5233;align-self:center;max-width:92%;}
+/* 输入区 */
+#inputRow{display:flex;gap:10px;margin-top:10px;align-items:center;}
+#say{flex:1;border:3px solid #d8c9ab;border-radius:12px;padding:12px 16px;font-size:17px;outline:none;background:#fffdf8;}
+#say:focus{border-color:var(--accent);}
+#mic{border:3px solid var(--red-bd);background:#fff;color:var(--red);font-size:20px;border-radius:12px;padding:8px 16px;cursor:pointer;}
+#mic.rec{background:var(--red);color:#fff;animation:pulse 1s infinite;}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(180,35,24,.4)}50%{box-shadow:0 0 0 10px rgba(180,35,24,0)}}
+#send{border:none;background:var(--accent);color:#fff;font-weight:800;border-radius:12px;padding:12px 30px;font-size:16px;cursor:pointer;}
+#send:hover{background:#2a46a8;}
+#chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px;}
+.chip{font-size:13.5px;border:2px solid #c7d3f2;background:#fff;color:var(--accent);border-radius:99px;padding:5px 14px;cursor:pointer;}
+.chip:hover{background:var(--accent-soft);}
+.chip.bad{border-color:var(--red-bd);color:var(--red);}
+/* Indice */
+#indiceWrap{position:absolute;left:22px;bottom:46.5%;z-index:12;}
+#indiceBtn{border:3px dashed var(--amber-bd);background:var(--amber-bg);color:var(--amber);font-weight:800;font-size:15px;border-radius:12px;padding:10px 20px;cursor:pointer;box-shadow:0 5px 14px rgba(0,0,0,.15);}
+#indiceBtn:hover{background:#fef3c7;}
+#indiceBody{display:none;margin-top:10px;background:#fff;border:3px solid var(--amber-bd);border-radius:14px;padding:13px 16px;font-size:15px;line-height:1.6;width:310px;box-shadow:0 8px 24px rgba(0,0,0,.18);}
+#indiceBody.show{display:block;}
+#indiceBody b{color:var(--amber);}
+/* 跟读卡 */
+#overlay{position:absolute;inset:0;background:rgba(30,30,40,.5);z-index:30;display:none;align-items:center;justify-content:center;}
+#overlay.show{display:flex;}
+#corrCard{background:#fff;border-radius:20px;padding:32px 36px;width:560px;max-width:92%;box-shadow:0 12px 50px rgba(0,0,0,.35);text-align:center;}
+#corrCard .tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:1px;background:#f5f3ff;color:#5b3fbf;border:2px solid #d5c8f7;border-radius:99px;padding:5px 14px;margin-bottom:14px;}
+#corrCard .good{font-size:24px;font-weight:800;color:var(--green);margin:10px 0;}
+#corrCard .why{font-size:15px;color:var(--sub);line-height:1.8;margin-bottom:18px;}
+#corrCard button{border:none;background:var(--green);color:#fff;font-weight:800;border-radius:12px;padding:12px 30px;font-size:16px;cursor:pointer;}
+/* ---------- 开场页 ---------- */
+#intro{position:absolute;inset:0;z-index:40;background:linear-gradient(160deg,#fdfbf7 0%,#f2ede2 100%);display:flex;align-items:center;justify-content:center;overflow-y:auto;}
+#intro .box{max-width:760px;width:94%;background:#fff;border-radius:24px;box-shadow:0 14px 60px rgba(0,0,0,.14);padding:40px 44px;}
+.moreBtn{display:block;margin:14px auto 0;background:none;border:none;color:var(--accent);font-size:14px;font-weight:700;cursor:pointer;text-decoration:underline;}
+.moreBtn:hover{opacity:.75;}
+.introMore{display:none;margin-top:18px;border-top:2px solid var(--accent-bd);padding-top:14px;text-align:left;}
+.introMore.show{display:block;}
+#intro h1{font-size:30px;color:var(--accent);margin-bottom:6px;}
+#intro .fr-sub{color:var(--sub);font-size:15.5px;margin-bottom:22px;}
+#intro h2{font-size:15.5px;margin:18px 0 8px;}
+#intro p,#intro li{font-size:14.5px;line-height:1.9;color:#444;}
+#intro ul{padding-left:22px;}
+#vocab{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
+#vocab span{font-size:13.5px;background:var(--accent-soft);border:2px solid #c7d3f2;color:#2a4bb0;border-radius:99px;padding:5px 14px;}
+#start{margin-top:28px;width:100%;border:none;background:var(--accent);color:#fff;font-size:18px;font-weight:800;border-radius:14px;padding:16px;cursor:pointer;letter-spacing:1px;}
+#start:hover{background:#2a46a8;}
+.hidden{display:none!important;}
+#micHint{font-size:12.5px;color:var(--sub);margin-top:4px;}
+/* 历史面板 */
+#histPanel{position:absolute;top:56px;left:18px;bottom:46%;width:420px;max-width:60%;z-index:25;background:rgba(255,252,245,.98);border:3px solid #c9b892;border-radius:16px;box-shadow:0 10px 36px rgba(0,0,0,.25);display:none;flex-direction:column;overflow:hidden;}
+#histPanel.open{display:flex;}
+#histPanel .ht{padding:10px 16px;font-weight:800;font-size:14px;color:#7a5c3e;background:#f3ecdd;border-bottom:2px solid #c9b892;}
+#histPanel .hbody{flex:1;overflow-y:auto;padding:10px 14px;}
+.hline{margin:8px 0;font-size:14px;line-height:1.55;}
+.hline .hw{font-size:11px;font-weight:800;color:#8a6a48;}
+.hline.ai{border-left:3px solid #d8c9ab;padding-left:10px;}
+.hline.stu{border-left:3px solid #e5b887;padding-left:10px;}
+.hline .hz{font-size:12px;color:#9ca3af;margin-top:2px;}
+/* ============ 手机适配（竖屏优先，触屏友好） ============ */
+@media (max-width:768px){
+  body{height:100dvh;}
+  #scene{height:100dvh;}
+  #sprite{height:30%;left:6%;bottom:56%;}
+  #nameplate{left:12%;bottom:53%;font-size:13px;padding:4px 10px;}
+  #bell{display:none;}
+  #clock{font-size:12px;padding:4px 12px;top:5%;}
+  #hud{padding:8px 12px;gap:8px;}
+  #hud .title{font-size:13px;}
+  #hud button{font-size:11px;padding:4px 9px;}
+  #steps{display:none;}
+  #dialog{height:56%;padding:12px 14px 10px;}
+  #log .bub,.bub{font-size:19px;padding:11px 15px;line-height:1.55;}
+  #say{font-size:16px;padding:12px 14px;}
+  #mic,#send{padding:11px 14px;font-size:16px;}
+  #mic{font-size:19px;}
+  #indiceWrap{left:10px;bottom:58%;}
+  #indiceBtn{padding:9px 14px;font-size:14px;}
+  #indiceBody{width:auto;left:10px;right:10px;}
+  #cards{top:48px;right:3%;left:3%;width:auto;max-height:30%;}
+  .card{font-size:14px;padding:13px 14px;}
+  #histPanel{top:42px;left:3%;right:3%;width:auto;max-width:none;bottom:56%;}
+  #corrCard{padding:24px 20px;width:auto;}
+  #corrCard .good{font-size:20px;}
+  #intro .box{padding:26px 20px;}
+}
+
+/* 娱乐者模式 · 大厅 */
+#hub{position:absolute;inset:0;z-index:40;background:linear-gradient(160deg,#fdfbf7 0%,#f2ede2 100%);display:none;align-items:center;justify-content:center;overflow-y:auto;}
+#hub .box{max-width:820px;width:94%;background:#fff;border-radius:24px;box-shadow:0 14px 60px rgba(0,0,0,.14);padding:40px 44px;}
+#hubScore{font-size:15px;font-weight:800;color:var(--accent);margin:20px 0 6px;padding:10px 16px;background:var(--accent-soft);border-radius:12px;display:inline-block;}
+#hubCards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:14px 0 26px;}
+.hubcard{border:3px solid var(--accent-bd);border-radius:18px;padding:18px 20px;cursor:pointer;background:var(--accent-soft);transition:.15s;}
+.hubcard:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(122,92,62,.18);background:#fff;}
+/* 娱乐者模式照片背景：覆盖 CSS 大堂，隐藏大堂装饰 */
+#scene.dmode{background-size:cover;background-position:center 30%;background-repeat:no-repeat;}
+#scene.dmode::before,#scene.dmode::after{display:none;}
+#scene.dmode #desk,#scene.dmode #bell,#scene.dmode #clock,#scene.dmode #nameplate,#scene.dmode #sprite{display:none;}
+.hubcard .ic{font-size:34px;}
+.hubcard .ti{font-weight:800;font-size:17px;margin:8px 0 4px;color:var(--ink);}
+.hubcard .de{font-size:13.5px;color:var(--sub);line-height:1.55;}
+#hubBack{display:none;background:#fff;border:2px solid var(--accent-bd);color:var(--accent);border-radius:10px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer;}
+/* 逐句引导覆盖层：右下角 + 背景变暗 + 逐句淡入 */
+#typeIntroMask{position:absolute;inset:0;z-index:60;background:rgba(0,0,0,.55);display:none;transition:background .4s;}
+#typeIntroBox{position:absolute;right:5%;bottom:6%;z-index:61;max-width:min(460px,88%);background:rgba(20,16,12,.88);backdrop-filter:blur(8px);border:2px solid rgba(232,201,106,.5);border-radius:18px;padding:22px 24px;color:#f5ecd8;box-shadow:0 16px 50px rgba(0,0,0,.55);display:none;}
+#typeIntroBox .tl{font-size:15px;font-weight:800;color:#e8c96a;margin-bottom:14px;letter-spacing:1px;}
+#typeIntroBox .tl-line{font-size:17px;line-height:1.7;margin:8px 0;opacity:0;transform:translateY(8px);transition:opacity .6s ease,transform .6s ease;}
+#typeIntroBox .tl-line.on{opacity:1;transform:none;}
+#typeIntroBox .tl-line .k{color:#ffd97a;font-weight:800;}
+#typeIntroStart{margin-top:16px;display:inline-block;background:#c8a24a;color:#241c0d;border:none;border-radius:12px;padding:11px 24px;font-size:16px;font-weight:800;cursor:pointer;opacity:0;transition:opacity .5s;}
+#typeIntroStart.on{opacity:1;}
+#hubBack:hover{background:var(--accent-soft);}
+/* ============ 独立游戏页 ============ */
+#gamePage{position:fixed;inset:0;z-index:70;display:none;flex-direction:column;background:#141210;font-family:inherit;}
+#gpBg{position:absolute;inset:0;background-size:100% auto;background-position:center top;background-repeat:no-repeat;filter:brightness(.55) saturate(.9);transition:background-image .6s;}
+#gpBg.posBottom{background-position:center bottom;}
+#gpBg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,6,.55) 0%,rgba(10,8,6,.15) 40%,rgba(10,8,6,.75) 100%);}
+#gpTop{position:relative;z-index:2;display:flex;align-items:center;gap:14px;padding:14px 22px;}
+#gpLamps{display:flex;gap:8px;}
+.gpLamp{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.35);color:#e8dcc8;transition:.3s;}
+.gpLamp.cur{background:#c8a24a;border-color:#e8d29a;color:#241c0d;box-shadow:0 0 16px rgba(232,210,154,.7);}
+.gpLamp.ok{background:#2e7d4f;border-color:#5fbf8a;color:#fff;}
+#gpScore{margin-left:auto;font-size:20px;font-weight:900;color:#f3e3b8;text-shadow:0 2px 8px rgba(0,0,0,.6);}
+#gpQuit{background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.35);color:#f0e6d2;border-radius:10px;padding:6px 12px;font-weight:700;cursor:pointer;}
+#gpMain{position:relative;z-index:2;flex:1;display:flex;align-items:center;justify-content:center;padding:10px 18px;}
+#gpPanel{width:min(920px,96%);max-height:100%;overflow-y:auto;background:rgba(24,19,14,.82);backdrop-filter:blur(6px);border:2px solid rgba(200,162,74,.5);border-radius:20px;padding:26px 30px;color:#f0e8d8;box-shadow:0 18px 60px rgba(0,0,0,.6);}
+#gpRoundTag{font-size:13px;font-weight:800;letter-spacing:2px;color:#d8b96a;text-transform:uppercase;margin-bottom:8px;}
+#gpPrompt{font-size:21px;line-height:1.55;font-weight:600;}
+#gpPromptZh{font-size:14.5px;color:#c9bda4;margin-top:6px;line-height:1.5;}
+/* 计时条 */
+#gpTimerWrap{margin:16px 0 4px;}
+#gpTimerBar{height:9px;border-radius:5px;background:rgba(255,255,255,.14);overflow:hidden;}
+#gpTimerFill{height:100%;width:100%;background:linear-gradient(90deg,#5fbf8a,#e8c96a);border-radius:5px;}
+#gpTimerNum{font-size:13px;font-weight:800;color:#e8c96a;margin-top:4px;text-align:right;}
+/* R1 图片选项 */
+#gpOpts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px;}
+.gpOpt{border:3px solid rgba(255,255,255,.25);border-radius:14px;overflow:hidden;cursor:pointer;background:#000;aspect-ratio:4/3.2;background-size:100% auto;background-position:center top;transition:.15s;position:relative;}
+.gpOpt.bottom{background-position:center bottom;}
+.gpOpt:hover{transform:translateY(-4px);border-color:#e8c96a;}
+.gpOpt.right{border-color:#5fbf8a;box-shadow:0 0 22px rgba(95,191,138,.65);}
+.gpOpt.wrong{border-color:#d05b4a;opacity:.6;}
+.gpOptName{position:absolute;left:0;right:0;bottom:0;background:rgba(10,8,6,.72);font-size:13px;font-weight:700;text-align:center;padding:5px 4px;color:#f0e8d8;}
+/* R2 病历卡 */
+#gpPatient{background:#fbf6ea;color:#3a2f22;border-radius:14px;padding:18px 20px;margin-top:16px;position:relative;border:3px solid #d8c9a8;}
+#gpPatient .stamp{position:absolute;top:10px;right:14px;font-size:30px;font-weight:900;}
+#gpPatient .sick{font-size:20px;font-weight:700;line-height:1.5;}
+#gpPatient .sick u{text-decoration-color:#c0392b;text-decoration-thickness:3px;}
+/* R3 需求气泡 */
+#gpDemand{background:#fbf6ea;color:#3a2f22;border-radius:16px 16px 16px 4px;padding:16px 20px;margin-top:16px;font-size:19px;font-weight:700;position:relative;}
+#gpAns{font-size:17px;color:#a8e6c3;margin-top:10px;min-height:22px;font-weight:700;}
+/* 提示：答对/超时后出现，默认收起，点开才看 */
+#gpHint{display:none;margin-top:10px;}
+#gpHintBtn{display:inline-block;background:rgba(232,201,106,.18);color:#f3d98a;border:2px dashed #e8c96a;border-radius:10px;padding:7px 14px;font-size:14.5px;font-weight:800;cursor:pointer;}
+#gpHintBtn:hover{background:rgba(232,201,106,.3);}
+#gpHintBody{display:none;margin-top:8px;background:rgba(255,255,255,.08);border-left:3px solid #e8c96a;border-radius:8px;padding:10px 14px;font-size:15px;color:#f0e6d2;line-height:1.6;}
+/* 输入行 */
+#gpInputRow{display:flex;gap:10px;margin-top:16px;}
+#gsay{flex:1;border:2px solid rgba(200,162,74,.6);border-radius:12px;padding:12px 16px;font-size:17px;background:rgba(255,255,255,.95);outline:none;color:#222;}
+#gmic{font-size:20px;padding:10px 16px;border-radius:12px;border:2px solid rgba(200,162,74,.6);background:rgba(255,255,255,.12);cursor:pointer;}
+#gmic.rec{background:#d05b4a;border-color:#ff8f7a;animation:pulse .8s infinite;}
+#gsend{padding:10px 20px;border-radius:12px;border:none;background:#c8a24a;color:#241c0d;font-weight:800;font-size:16px;cursor:pointer;}
+/* 结算 */
+#gpResult{text-align:center;padding:30px 20px;}
+#gpStars{font-size:52px;letter-spacing:6px;margin:10px 0;}
+#gpBigScore{font-size:64px;font-weight:900;color:#f3d98a;text-shadow:0 4px 18px rgba(0,0,0,.6);}
+.gpBtn{margin:20px 8px 0;padding:14px 28px;border-radius:14px;border:none;font-size:17px;font-weight:800;cursor:pointer;}
+#gpReplay{background:#c8a24a;color:#241c0d;}
+#gpHome{background:rgba(255,255,255,.14);color:#f0e6d2;border:2px solid rgba(255,255,255,.4);}
+#gpRecap{margin-top:14px;font-size:14px;color:#cfc3a8;line-height:1.7;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+@media(max-width:768px){#gpOpts{grid-template-columns:repeat(2,1fr);}#gpPanel{padding:18px;}#gpPrompt{font-size:18px;}}
+@media(max-width:768px){
+  #hub .box{padding:26px 20px;}
+  #hubCards{grid-template-columns:1fr;}
+  #intro h1{font-size:24px;}
+}
+</style>
+</head>
+<body>
+<div id="scene">
+  <div id="hud">
+    <div class="title">🏨 À la réception</div>
+    <div id="steps"></div>
+    <button id="histBtn">📜 Historique</button>
+    <button id="langBtn">中/FR</button>
+    <button id="ttsBtn">🔊 朗读 ON</button>
+    <button id="hubBack">← 大厅</button>
+  </div>
+  <div id="clock">HÔTEL BELLECOUR · LYON</div>
+  <div id="bell">🔔</div>
+  <div id="desk"></div>
+  <img id="sprite" src="assets/receptionist.png" alt="réceptionniste">
+  <div id="nameplate">Mme Laurent · Réception</div>
+  <div id="cards"></div>
+  <div id="indiceWrap">
+    <button id="indiceBtn">🔑 Indice</button>
+    <div id="indiceBody"></div>
+  </div>
+  <div id="dialog">
+    <div id="log"></div>
+    <div id="chips"></div>
+    <div id="inputRow">
+      <input id="say" placeholder="Écrivez en français… ou cliquez 🎤 pour parler" autocomplete="off">
+      <button id="mic" title="录音说话">🎤</button>
+      <button id="send">Envoyer ➤</button>
+    </div>
+    <div id="micHint"></div>
+  </div>
+  <div id="histPanel"><div class="ht">📜 Historique · 对话历史</div><div class="hbody" id="histBody"></div></div>
+  <div id="overlay"><div id="corrCard"></div></div>
+  <div id="intro">
+    <div class="box">
+      <h1>À la réception de l'hôtel</h1>
+      <div class="fr-sub">酒店订房 · B1 法语口语训练 · 你是客人，Mme Laurent 是里昂 Bellecour 酒店的前台</div>
+      <p style="font-size:16px;line-height:1.6">你到里昂旅行，去酒店前台 <strong>用法语订一间房</strong>。开口说 → 选房型 → 应对突发 → 复述订单。说错了，前台会<strong>停顿提示你</strong>，改对再继续。</p>
+      <button id="start">🛎️ COMMENCER · 开始订房 ➤</button>
+      <button id="startD" style="background:#fff;border:3px solid var(--accent-bd);color:var(--accent)">🎭 娱乐者模式 · 游戏化挑战</button>
+      <button id="toggleIntro" class="moreBtn">📖 先了解详情（隐藏设定 · 词汇 · 怎么说话）</button>
+      <div id="introMore" class="introMore">
+        <h2>🎯 你的隐藏设定（对话中会以屏幕卡片提醒你）</h2>
+        <p>预算每晚最多 <strong>80 €</strong> ｜ 睡眠浅，需要安静房间 ｜ 最后一天要赶 8:30 的火车</p>
+        <h2>📚 目标词汇</h2>
+        <div id="vocab">
+          <span>réserver une chambre</span><span>la disponibilité</span><span>la nuitée</span><span>le séjour</span>
+          <span>chambre simple / double / twin</span><span>la vue sur mer / sur rue</span><span>au premier étage</span>
+          <span>le tarif</span><span>y compris le petit-déjeuner</span><span>la taxe de séjour</span><span>l'acompte</span>
+          <span>la réception</span><span>remplir un formulaire</span><span>annuler une réservation</span>
+          <span>arriver / partir</span><span>pour combien de nuits</span>
+        </div>
+        <h2>🎙️ 怎么说话？</h2>
+        <p>点击输入框旁的 <strong>🎤 按钮</strong>直接<strong>说法语</strong>（推荐 Chrome 浏览器），系统会把你的话转成文字；也可以打字。说错了？前台会在出错的地方<strong>停顿、用疑问语气重复</strong>，等你自己改过来；改不过来她会说出正确句子，<strong>你跟读一遍</strong>才能继续办理。</p>
+      </div>
+    </div>
+  </div>
+  <div id="hub">
+    <div class="box">
+      <h1>🎭 Mode Divertisseur · 娱乐者模式</h1>
+      <div class="fr-sub">同样的 B1 词汇，用玩的方式练——犯错也没压力</div>
+      <div id="hubScore"></div>
+      <div id="hubCards"></div>
+      <button id="backToIntro" style="background:#fff;border:2px solid var(--accent-bd);color:var(--accent);border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer">← 返回模式选择</button>
+    </div>
+  </div>
+  <div id="gamePage">
+    <div id="gpBg"></div>
+    <div id="gpTop">
+      <div id="gpLamps"><div class="gpLamp">1</div><div class="gpLamp">2</div><div class="gpLamp">3</div></div>
+      <div id="gpScore">0 分</div>
+      <button id="gpQuit">✕ Quitter</button>
+    </div>
+    <div id="gpMain"><div id="gpPanel"></div></div>
+  </div>
+  <div id="typeIntroMask"></div>
+  <div id="typeIntroBox"><div class="tl"></div><div class="tl-body"></div><button id="typeIntroStart" type="button">开始 ➤</button></div>
+</div>
+
+<script>
+/* ============ 状态 ============ */
+const S = {
+  phase:0, zh:false, tts:true, fail:0, errors:[],
+  flags:{chosen:null}, phaseName:["Accueil","Nuits","Chambre","Départ","Récapituler","Jeu"],
+  done:[false,false,false,false,false,false], mode:"reception", game:null
+};
+let divertScore=0, divertLog=[];
+const $ = id=>document.getElementById(id);
+const logEl=$("log"), sprite=$("sprite");
+
+/* ============ 朗读（TTS） ============ */
+let frVoice=null;
+function pickVoice(){
+  const vs=speechSynthesis.getVoices();
+  frVoice=vs.find(v=>/^fr([-_]|$)/i.test(v.lang)&&/google|french|france/i.test(v.name))||vs.find(v=>/^fr/i.test(v.lang))||null;
+}
+if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
+function speak(fr){
+  if(!S.tts||!("speechSynthesis" in window))return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(fr.replace(/🤔|🎉|🥐|🔔|💡|🔑|✅/g,""));
+  u.lang="fr-FR"; if(frVoice)u.voice=frVoice; u.rate=.92; u.pitch=1.05;
+  speechSynthesis.speak(u);
+  sprite.classList.add("talk");
+  u.onend=()=>sprite.classList.remove("talk");
+}
+$("ttsBtn").onclick=()=>{S.tts=!S.tts;$("ttsBtn").textContent=S.tts?"🔊 朗读 ON":"🔇 朗读 OFF";$("ttsBtn").className=S.tts?"":"off";if(!S.tts&&"speechSynthesis" in window)speechSynthesis.cancel();};
+
+/* ============ 录音（语音识别） ============ */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const micBtn=$("mic"), micHint=$("micHint");
+let rec=null,recording=false;
+if(SR){
+  rec=new SR();rec.lang="fr-FR";rec.interimResults=true;rec.continuous=false;
+  rec.onresult=e=>{
+    let txt="";for(const r of e.results)txt+=r[0].transcript;
+    $("say").value=txt;
+    if(e.results[e.results.length-1].isFinal){stopRec();setTimeout(submit,300);}
+  };
+  rec.onerror=e=>{stopRec();micHint.textContent="🎙️ 没听清（"+e.error+"），再试一次或直接打字。";};
+  rec.onend=()=>stopRec();
+  micBtn.onclick=()=>{
+    if(recording){stopRec();return;}
+    try{rec.start();recording=true;micBtn.classList.add("rec");micHint.textContent="🔴 录音中…请说法语，说完自动发送";$("say").placeholder="En train d'écouter…";}
+    catch(err){micHint.textContent="无法启动麦克风：请允许浏览器使用麦克风。";}
+  };
+}else{
+  micBtn.style.display="none";
+  micHint.textContent="当前浏览器不支持语音识别，请用 Chrome/Edge，或直接打字。";
+}
+function stopRec(){recording=false;micBtn.classList.remove("rec");micHint.textContent="";$("say").placeholder="Écrivez en français… ou cliquez 🎤 pour parler";}
+
+/* 步骤条 */
+const stepsEl=$("steps");
+S.phaseName.forEach(()=>{const d=document.createElement("div");d.className="st";stepsEl.appendChild(d);});
+function paintSteps(){[...stepsEl.children].forEach((d,i)=>{d.className="st"+(S.done[i]?" done":(i===S.phase?" cur":""));});}
+paintSteps();
+
+/* 语言切换 */
+$("langBtn").onclick=()=>{S.zh=!S.zh;$("langBtn").textContent=S.zh?"FR/中":"中/FR";document.querySelectorAll(".zh").forEach(z=>z.classList.toggle("hidden",!S.zh));};
+
+/* 输出：保留"学生这句 + 前台回复"两行，更早的收进 Historique */
+const history=[];let lastAsk={fr:"",zh:"",chips:[]};
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[\u2018\u2019\u02bc]/g,"'");
+/* 关键词匹配全面去音调：代码里写 tôt/dépasse，学生说 tot/depasse 也能接住 */
+(function(){
+  const _inc=String.prototype.includes;
+  String.prototype.includes=function(kw,...rest){
+    try{return _inc.call(this,norm(String(kw)))||_inc.call(this,kw,...rest);}catch(e){return _inc.call(this,kw,...rest);}
+  };
+})();
+function say(who,fr,zh,keepAsk){
+  const d=document.createElement("div");d.className="line "+who;
+  const w=document.createElement("div");w.className="w";w.textContent=who==="ai"?"Mme Laurent":(who==="stu"?"Vous":"—");d.appendChild(w);
+  const b=document.createElement("div");b.className="bub";b.textContent=fr;d.appendChild(b);
+  if(zh){const z=document.createElement("div");z.className="zh"+(S.zh?"":" hidden");z.textContent="🇨🇳 "+zh;d.appendChild(z);}
+  logEl.appendChild(d);
+  /* 可见范围：从学生最近一句话起（含其后前台的所有话），其余收进历史 */
+  const all=[...logEl.querySelectorAll(".line")];
+  let lastStu=-1;
+  all.forEach((l,i)=>{if(l.classList.contains("stu"))lastStu=i;});
+  all.forEach((l,i)=>{if(i<lastStu){l.classList.add("history");l.classList.remove("showAll");}});
+  logEl.scrollTop=logEl.scrollHeight;
+  history.push({who,fr,zh});
+  renderHistory();
+  if(who==="ai"&&fr.trim()&&!keepAsk){speak(fr);lastAsk={fr,zh,chips:lastAsk.chips};}
+}
+function chips(list){const c=$("chips");c.innerHTML="";if(list&&list.length)lastAsk.chips=list;(list||[]).forEach(t=>{const b=document.createElement("button");b.className="chip"+(t.bad?" bad":"");b.textContent=t.t+(t.bad?" ⚠️":"");
+  b.onclick=()=>{$("say").value=t.t;$("say").focus();};c.appendChild(b);});}
+function renderHistory(){
+  const p=$("histBody");if(!p)return;
+  p.innerHTML=history.map(h=>`<div class="hline ${h.who}"><span class="hw">${h.who==="ai"?"Mme Laurent":(h.who==="stu"?"Vous":"—")}</span><div>${h.fr}</div>${h.zh?`<div class="hz">${h.zh}</div>`:""}</div>`).join("");
+  p.scrollTop=p.scrollHeight;
+}
+$("histBtn").onclick=()=>{$("histPanel").classList.toggle("open");renderHistory();};
+function sys(fr){say("sys",fr,null);}
+
+/* 卡片：每次只显示一张限制卡——新卡出现时自动清掉旧卡，避免多卡堆叠把新卡顶到下面 */
+function card(type,title,fr,zh,sols){
+  const c=document.createElement("div");c.className="card "+type;
+  c.innerHTML=`<div class="ct">${title}</div><div>${fr}</div><div class="zh" style="font-size:13px;color:#9ca3af;margin-top:5px">${zh}</div>`;
+  if(sols){sols.forEach(s=>{const b=document.createElement("button");b.className="sol";b.innerHTML=`<strong>${s.k}.</strong> ${s.fr}<br><span style="color:#9ca3af;font-size:12.5px">${s.zh}</span>`;
+    b.onclick=()=>{c.remove();S.flags.chosen=s.k;say("stu",s.fr,s.zh);setTimeout(()=>aiReactSolution(s.k),700);};c.appendChild(b);});}
+  const holder=$("cards");
+  holder.querySelectorAll(".card.limit").forEach(x=>x.remove()); /* 旧的限制卡清掉，只留当前这一张 */
+  holder.appendChild(c);
+  return c;
+}
+
+/* Indice */
+function setIndice(fr,zh){lastAsk.indice=[fr,zh];$("indiceBody").innerHTML=`🔑 <strong>${fr}</strong><br><span style="color:#9ca3af;font-size:13px">${zh}</span>`;$("indiceBody").classList.remove("show");$("indiceBtn").style.display="inline-block";}
+$("indiceBtn").onclick=()=>{$("indiceBody").classList.toggle("show");};
+function hideIndice(){$("indiceBtn").style.display="none";$("indiceBody").classList.remove("show");}
+
+/* 快捷短语 chips() 定义在 say() 旁（lastAsk 联动） */
+
+/* 纠错 */
+function correct(badFr,questionFr,goodFr,whyZh,then){
+  say("ai",questionFr,"（在出错处停顿、疑问语气……你能自己改过来吗？）");
+  S.pending={mode:"self",goodFr,whyZh,then};
+  chips([{t:goodFr},{t:"Aidez-moi, s'il vous plaît."}]);
+}
+function modelRepeat(goodFr,whyZh,then){
+  say("ai","On dit : « "+goodFr+" ». Répète, s'il te plaît !","（请跟读这句话——点 🎤 大声读出来，或打字）");
+  S.pending={mode:"repeat",goodFr,then};
+  chips([{t:goodFr}]);
+}
+function showCorrOverlay(goodFr,whyZh){
+  $("corrCard").innerHTML=`<div class="tag">🪜 CORRECTION</div>
+    <div class="good">${goodFr}</div>
+    <div class="why">${whyZh}<br>请用 🎤 把这句话<strong>大声读出来</strong>（跟读），然后点击按钮继续办理 ✅</div>
+    <button id="corrOk">Je répète ! ✓</button>`;
+  $("overlay").classList.add("show");
+  speak(goodFr);
+  $("corrOk").onclick=()=>{$("overlay").classList.remove("show");const t=S.pending&&S.pending.then;if(t)t();};
+}
+
+/* 输入处理 */
+$("send").onclick=submit;$("say").addEventListener("keydown",e=>{if(e.key==="Enter")submit();});
+/* 本地纠错模式库：穷举 B1 酒店场景常见语法错误，离线即时匹配（无网络、零延迟，触发即答） */
+function localErrors(v){
+  const E=[]; const s=norm(v||"");
+  const add=(bad,good,why)=>E.push({bad,good,why_zh:why});
+  let m;
+  /* 1. 礼貌 / 条件式 */
+  if((m=s.match(/\bje\s+(veux|vouloir)\b/))) add("je "+m[1],"je voudrais","订房场景用条件式 « je voudrais » 更礼貌，是标准用法（不要说 je veux / je vouloir）。");
+  /* 2. 情态/条件式后接变位动词 -> 不定式 */
+  if((m=s.match(/\b(voudrais|veux|peux|aimerais|vais)\s+(reserve|reservé|paye|prenez|prend|choisi|choisit)\b/)))
+    add(m[1]+" "+m[2],m[1]+" "+({reserve:"réserver",reservé:"réserver",paye:"payer",prenez:"prendre",prend:"prendre",choisi:"choisir",choisit:"choisir"}[m[2]]),"« voudrais / peux / vais » 后面要跟动词不定式（-er / -ir 结尾），不是变位形式。");
+  /* 3. 名词单复数（仅数量 > 1 才纠，避免误伤单数） */
+  if((m=s.match(/\b(un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix)\s+personne\b(?!s)/))) add(m[0],m[0].replace("personne","personnes"),"数量大于 1 时，personne 要用复数 « personnes »。");
+  if((m=s.match(/\b(deux|trois|quatre|cinq|six|sept|huit|neuf|dix|[2-9]|\d{2,})\s+chambre\b/))) add(m[0],m[0].replace("chambre","chambres"),"复数数量后面，chambre 要加 s。");
+  if((m=s.match(/\b(deux|trois|quatre|cinq|six|sept|huit|neuf|dix|[2-9]|\d{2,})\s+nuit\b/))) add(m[0],m[0].replace("nuit","nuits"),"复数数量后面，nuit 要加 s。");
+  if(s.includes("des chambre")) add("des chambre","des chambres","复数数量后面，chambre 要加 s。");
+  /* 4. 阴阳性冠词 */
+  if(s.includes("un chambre")) add("un chambre","une chambre","chambre 是阴性名词，用 « une »。");
+  if(s.includes("une hotel")) add("une hôtel","un hôtel","hôtel 以哑音 h 开头，按阳性处理，用 « un »。");
+  if(s.includes("le chambre")) add("le chambre","la chambre","chambre 是阴性名词，用 « la »。");
+  if(s.includes("la hotel")) add("la hôtel","l'hôtel","hôtel 是阳性名词，用 « l'hôtel »。");
+  /* 5. avoir / être 年龄 */
+  if((m=s.match(/\bje\s+suis\s+(\d+|dix|vingt|trente|quarante|cinquante)\s*ans\b/))) add("je suis "+m[1]+" ans","j'ai "+m[1]+" ans","法语说年龄用 avoir：« j'ai ... ans »，不是 « je suis »。");
+  /* 6. 介词 / 缩合（接受无重音 a） */
+  if(s.includes("chambre de libre")) add("chambre de libre","chambre disponible","« disponible » 直接修饰 chambre，不加 de。");
+  if((m=s.match(/\b(à|a|de)\s+le\b/))) add(m[0],/^de/.test(m[0])?"du":"au","介词 + le 要缩合：à+le=au，de+le=du。");
+  if((m=s.match(/\b(à|a|de)\s+les\b/))) add(m[0],/^de/.test(m[0])?"des":"aux","介词 + les 要缩合：à+les=aux，de+les=des。");
+  /* 7. 动词误用 */
+  if(s.includes("je suis reserver")) add("je suis réserver","je voudrais réserver","表达意愿用条件式 « je voudrais + 不定式 »。");
+  if(s.includes("je suis réservé")) add("je suis réservé","je voudrais réserver","表达意愿用条件式 « je voudrais + 不定式 »。");
+  return E;
+}
+async function submit(){
+  const v=$("say").value.trim();if(!v)return;$("say").value="";
+  say("stu",v,null);chips([]);
+  /* 双形匹配串：去音调形 + 原形，语音识别丢符号也能接住 */
+  const t=norm(v)+" || "+v.toLowerCase().replace(/[\u2018\u2019\u02bc]/g,"'");
+  if(S.pending){handlePending(t,v);return;}
+  const continueFlow=async()=>{
+    if(S.mode==="divert"&&S.game){divertInput(t,v);return;}
+    try{
+      switch(Math.floor(S.phase)){
+        case 0: phase0(t,v); break;
+        case 1: phase1(t,v); break;
+        case 2: (S.phase===2.5?phase2_5(t,v):phase2(t,v)); break;
+        case 3: phase3(t,v); break;
+        case 4: phase4(t,v); break;
+        case 5: gameInput(t,v); break;
+        default: fallback(t,v);
+      }
+    }catch(e){console.error(e);fallback(v.toLowerCase(),v);}
+  };
+  const le=localErrors(v);
+  if(le.length&&Math.floor(S.phase)!==5){
+    const e=le[0];
+    correct(e.bad,"Vous… "+e.bad+" ? 🤔",e.good,e.why_zh,()=>{continueFlow();});
+    return;
+  }
+  await continueFlow();
+}
+/* 兜底：任何没被识别的话都得到在角色内的回应，永不卡死 */
+const FALLBACKS=[
+  {re:/bonjour|salut/,fr:"Bonjour ! Que puis-je faire pour vous ?",zh:"（您好！我能为您做什么？回到当前任务即可）"},
+  {re:/merci/,fr:"Je vous en prie !",zh:"（不客气！）"},
+  {re:/anglais|english|parle.*anglais/,fr:"Pardon, je ne parle qu'un peu d'anglais. Continuons en français, doucement !",zh:"（抱歉我只懂一点英语，我们慢慢说法语吧）"},
+  {re:/help|aide|明白|什么|怎么|说/,fr:"Reprenons doucement. Répondez à ma dernière question — vous pouvez ouvrir l'INDICE 🔑 si besoin.",zh:"（我们慢慢来，回答我上一句问题——需要就点 Indice 提示）"}
+];
+const CONFIRM_RE=/^(oui|non|ok|okay|d'accord|daccord|bien|voila|ça marche|ca marche)\b/;
+function fallback(t,v){
+  if(CONFIRM_RE.test(t)){
+    if(lastAsk.fr){
+      say("ai","Oui, d'accord... mais il faut répondre précisément : "+lastAsk.fr,"（好的……但请具体回答当前问题哦）",true);
+      if(lastAsk.chips&&lastAsk.chips.length)chips(lastAsk.chips);
+      if(lastAsk.indice)setIndice(lastAsk.indice[0],lastAsk.indice[1]);
+    }else{
+      say("ai","D'accord ! Alors, que puis-je faire pour vous ?","（好的！那您需要什么？）",true);
+    }
+    return;
+  }
+  const f=FALLBACKS.find(f=>f.re.test(t));
+  if(f){say("ai",f.fr,f.zh,true);
+    if(lastAsk.fr&&lastAsk.chips&&lastAsk.chips.length)chips(lastAsk.chips);
+  }
+  else{
+    say("ai","Pardon, je n'ai pas bien compris. 🤔 "+(lastAsk.fr?("Répondez à ma question : "+lastAsk.fr):"Vous pouvez reformuler.")+" — l'INDICE 🔑 est là pour vous aider.","（抱歉没听懂。请回答当前问题："+(lastAsk.zh||"")+"——Indice 提示随时可用）",true);
+    if(lastAsk.chips&&lastAsk.chips.length)chips(lastAsk.chips);
+  }
+}
+
+function begin(){
+  $("intro").classList.add("hidden");
+  /* 场景淡入，再让前台开口，避免画面与语音瞬间叠在一起显得"闪" */
+  const sc=$("scene");sc.classList.remove("enter");void sc.offsetWidth;sc.classList.add("enter");
+  setTimeout(()=>{
+    say("ai","Bonjour ! Bienvenue à l'hôtel Bellecour. Vous désirez ?","您好！欢迎来到 Bellecour 酒店。您需要什么？");
+    setIndice("réserver une chambre","（订一间房）");
+    chips([{t:"Bonjour, je voudrais réserver une chambre, s'il vous plaît."},
+           {t:"Bonjour, je veux réserver une chambre.",bad:1}]);
+  },350);
+}
+$("start").onclick=begin;
+
+function handlePending(t,v){
+  const p=S.pending;
+  if(p.mode==="self"){
+    if(t.includes("voudrais")||t.includes("puis")||t.includes("pourrais")){
+      say("ai","Voilà, très bien ! ✅","（很好，改对了！）");
+      S.pending=null;const then=p.then;then&&then();return;
+    }
+    if(t.includes("aidez")||t.includes("help")||t.includes("indice")){
+      S.pending={mode:"repeat",goodFr:p.goodFr,then:p.then};
+      modelRepeat(p.goodFr,p.whyZh,p.then);return;
+    }
+    say("ai","Hmm... essayez encore.","（再试一次，或请我帮助）");return;
+  }
+  if(p.mode==="repeat"){
+    const g=p.goodFr.toLowerCase();
+    const core=p.goodFr.toLowerCase().replace(/[«»?!.,]/g,"").split(" ").filter(w=>w.length>3);
+    const hit=core.filter(w=>t.includes(w)).length;
+    if(hit>=Math.min(2,core.length)){showCorrOverlay(p.goodFr,p.whyZh||"");S.errors.push(p.goodFr);}
+    else{say("ai","Presque ! Répétez encore : « "+p.goodFr+" »","（再跟读一次）");}
+    return;
+  }
+  if(p.mode==="ack"){
+    say("ai","Très bien ! ✅","（好的！）");
+    S.pending=null;p.then&&p.then();
+  }
+}
+
+/* Phase 0 */
+function phase0(t,v){
+  if(t.includes("réserver")||t.includes("chambre")){
+    if(t.includes("je veux")&&!t.includes("voudrais")){
+      correct("Je veux réserver","Vous… je VOULOIR ? 🤔","Je voudrais réserver une chambre.","条件式 « je voudrais » 比 « je veux » 更礼貌，是订房场景的标准开场。",()=>{
+        S.phase=1;S.done[0]=true;paintSteps();phase1Start();});
+      return;
+    }
+    say("ai","Très bien ! ✅","（很好）");
+    S.phase=1;S.done[0]=true;paintSteps();phase1Start();
+  }else{
+    say("ai","Pardon ? Vous cherchez une chambre ?","（没听清——您是想找房间吗？）");
+    setIndice("réserver une chambre","（订一间房）");
+  }
+}
+/* Phase 1 */
+function phase1Start(){
+  hideIndice();
+  say("ai","Pour combien de nuits, et à partir de quelle date ?","住几晚，从哪一天开始？");
+  setIndice("pour deux nuits, à partir de demain","（两晚，从明天开始——可换成你的天数）");
+  chips([{t:"Pour deux nuits, à partir de demain."},{t:"Pour une semaine, à partir de lundi."},{t:"Deux."}]);
+}
+function phase1(t,v){
+  if(/^(deux|2)\b/.test(t)||t.startsWith("2 ")){
+    say("ai","Deux... deux nuits ou deux personnes ? 🤔","（两……两晚还是两个人？请说完整句）");return;
+  }
+  if(t.includes("nuit")||t.includes("semaine")){
+    say("ai","Parfait. "+(t.includes("semaine")?"Une semaine, très bien.":"Deux nuits, très bien."),"（好的）");
+    S.phase=2;S.done[1]=true;paintSteps();phase2Start();
+  }else{
+    say("ai","Pour combien de NUITS ? 🤔","（住几晚？）");
+    S.fail++;
+    if(S.fail>=2){S.fail=0;modelRepeat("Je voudrais réserver une chambre pour deux nuits.","完整句型：Je voudrais réserver une chambre pour + 时间。",()=>{S.phase=2;S.done[1]=true;paintSteps();phase2Start();});}
+  }
+}
+/* Phase 2 */
+function phase2Start(){
+  hideIndice();
+  say("ai","Nous avons des chambres simples à 65 €, des chambres doubles à 95 € avec vue sur la Saône, et des chambres twins à 80 €. Laquelle préférez-vous ?","我们有 65 欧单人间、95 欧索恩河景大床房、80 欧双床房。您想要哪种？");
+  setIndice("une chambre simple / double / twin","（单人间 / 大床房 / 双床房）");
+  chips([{t:"Je voudrais une chambre simple."},{t:"Je voudrais une chambre double."},{t:"La chambre twin, s'il vous plaît."}]);
+}
+function phase2(t,v){
+  if(t.includes("double")){
+    say("ai","Excellent choix ! La chambre double avec vue sur la Saône, c'est 95 € la nuit.","（好眼光！河景大床房每晚 95 欧）");
+    card("limit","📱 ÉCRAN · 限制卡","💡 Votre budget : 80 € maximum par nuit.","💡 你的预算：每晚最多 80 欧");
+    setTimeout(()=>{
+      sys("💡 前台在等你的反应——95 欧超预算了，把你自己的想法告诉她！（卡壳就点 Indice）");
+      setIndice("c'est trop cher / ça dépasse mon budget","（太贵了 / 超出我的预算）");
+      chips([{t:"Ah, c'est trop cher pour moi. Ça dépasse mon budget."},{t:"Vous n'avez pas quelque chose de moins cher ?"}]);
+      S.phase=2.5;
+    },900);
+    return;
+  }
+  if(t.includes("twin")){
+    say("ai","La chambre twin, c'est 80 € la nuit. Il ne nous en reste qu'une... au premier étage, côté rue.","（双床房 80 欧。只剩一间……一楼临街）");
+    card("limit","📱 ÉCRAN · 限制卡","💡 Vous dormez très mal : vous avez besoin d'une chambre calme, loin de la rue.<br><br>👉 Vous avez deux possibilités — choisissez une solution et dites-la à la réception.","💡 你睡眠浅，需要安静房间。两种解决方式——选一个，亲口告诉前台。",
+      [{k:"A",fr:"Est-ce que je peux payer 15 € de plus pour une chambre au troisième étage, côté cour ?",zh:"能加 15 欧换三楼内院房吗？"},
+       {k:"B",fr:"Je garde cette chambre, mais est-ce que vous avez des bouchons d'oreilles, s'il vous plaît ?",zh:"我保留这间，但请问有耳塞吗？"}]);
+    S.phase=2.5;return;
+  }
+  if(t.includes("simple")){
+    say("ai","Bien sûr. Il nous reste une chambre simple au troisième étage, côté cour, très calme. 65 € la nuit.","（当然。三楼内院安静单人间，每晚 65 欧）");
+    S.done[2]=true;paintSteps();setTimeout(phase3Start,700);return;
+  }
+  say("ai","Simple, double ou twin ? 🤔","（单人间、大床房还是双床房？）");
+}
+/* Phase 2.5 等待反应 */
+function phase2_5(t,v){
+  if(t.includes("cher")||t.includes("dépasse")||t.includes("budget")||t.includes("moins")){
+    say("ai","Je comprends très bien. Alors, je peux vous proposer la chambre twin à 80 €, ou la chambre simple à 65 €. Qu'est-ce que vous préférez ?","（理解。那我推荐 80 欧双床房或 65 欧单人间，您选哪个？）");
+    hideIndice();
+    chips([{t:"La chambre twin, alors."},{t:"La chambre simple, s'il vous plaît."}]);
+    return;
+  }
+  if(t.includes("twin")){
+    say("ai","Très bien. La chambre twin, 80 € la nuit... il ne nous en reste qu'une, au premier étage, côté rue.","（好。双床房 80 欧……只剩一间，一楼临街）");
+    card("limit","📱 ÉCRAN · 限制卡","💡 Vous dormez très mal : vous avez besoin d'une chambre calme.<br><br>👉 Choisissez une solution et dites-la à la réception.","💡 需要安静房间。选一个方案并说给前台。",
+      [{k:"A",fr:"Est-ce que je peux payer 15 € de plus pour une chambre au troisième étage, côté cour ?",zh:"加 15 欧换三楼内院房"},
+       {k:"B",fr:"Je garde cette chambre, mais est-ce que vous avez des bouchons d'oreilles ?",zh:"保价格，要耳塞"}]);
+    return;
+  }
+  if(t.includes("simple")||(t.includes("moins")&&t.includes("chambre"))){
+    say("ai","Très bien ! La chambre simple au troisième étage, côté cour, très calme, 65 € la nuit.","（好！三楼内院安静单人间，65 欧）");
+    S.done[2]=true;paintSteps();hideIndice();setTimeout(phase3Start,700);return;
+  }
+  say("ai","Alors, qu'est-ce que vous voulez faire ? 🤔","（那您想怎么办呢？需求要您自己说出来哦）");
+}
+function aiReactSolution(k){
+  if(k==="A"){
+    say("ai","Bien sûr, c'est 95 € la nuit dans ce cas... Ah, et votre budget est de 80 €, non ? 🤔","（当然，那样是 95 欧……哎，您的预算是 80 欧吧？）");
+    setTimeout(()=>{
+      card("choice","📱 ÉCRAN · 选择","Vous avez choisi la chambre au 3e étage... mais c'est 95 € et votre budget est 80 €. Que faites-vous ?","95 欧还是超预算——再想想？");
+      const c=$("cards").lastChild;
+      const b=document.createElement("button");b.className="sol";b.innerHTML="<strong>B.</strong> Alors je prends plutôt la chambre simple à 65 €, s'il vous plaît.<br><span style='color:#9ca3af;font-size:12.5px'>那我还是选 65 欧单人间吧</span>";
+      b.onclick=()=>{say("stu","Alors je prends plutôt la chambre simple à 65 €, s'il vous plaît.",null);c.remove();
+        say("ai","Excellent ! La chambre simple au troisième étage, côté cour, très calme. C'est noté !","（好！三楼内院安静单人间，已登记！）");
+        S.done[2]=true;paintSteps();setTimeout(phase3Start,800);};
+      c.appendChild(b);
+    },800);
+  }else{
+    say("ai","Oui, bien sûr ! Des bouchons d'oreilles gratuits, je vous les mets dans la chambre. La chambre twin à 80 €, c'est noté !","（有！免费耳塞放进房间。双床房 80 欧，已登记！）");
+    S.done[2]=true;paintSteps();setTimeout(phase3Start,800);
+  }
+}
+/* Phase 3 */
+function phase3Start(){
+  hideIndice();S.phase=3;paintSteps();
+  card("limit","📱 ÉCRAN · 限制卡","💡 Votre train part à 8h30 le dernier jour : vous devez quitter l'hôtel à 7h00.","💡 你的火车最后一天 8:30 发车：必须 7:00 离开酒店。");
+  setTimeout(()=>{
+    say("ai","Je prépare votre facture... Ah, un instant — vous partez très tôt le dernier jour ! Dommage : le matin, nous servons un vrai petit-déjeuner français — des croissants, de la confiture, des jus d'orange frais... mais seulement à partir de 7h30.","（我准备账单……哦等等——您最后一天走得很早！可惜：我们的法式早餐——可颂、果酱、鲜橙汁……但 7:30 才开始供应）");
+    sys("💭 前台在馋你——早餐这么好，你却吃不上？把你的请求说出来！（卡壳点 Indice）");
+    setIndice("Est-ce que je peux prendre le petit-déjeuner plus tôt ?","（我能提早吃早餐吗？——请求句型 Est-ce que je peux...）");
+    chips([{t:"Est-ce que je peux prendre le petit-déjeuner plus tôt, avant de partir ?"},
+           {t:"Pourrais-je avoir un petit-déjeuner à emporter ?"}]);
+  },600);
+}
+function phase3(t,v){
+  if((t.includes("petit")&&(t.includes("tôt")||t.includes("emporter")||t.includes("avant")))||t.includes("pourrais")){
+    say("ai","Pas de problème ! Nous pouvons vous préparer un petit-déjeuner à emporter. Je le mets dans votre chambre la veille ?","（没问题！我们准备打包早餐，前一天晚上放您房间？）");
+    S.pending={mode:"ack",then:()=>{S.phase=4;S.done[3]=true;paintSteps();phase4Start();}};
+    return;
+  }
+  say("ai","Le petit-déjeuner est si bon... 🥐 Vous partez sans manger ? Demandez-moi quelque chose ! 🤔","（早餐这么好……您要饿着走吗？向我提出请求呀！）");
+}
+/* Phase 4 */
+function phase4Start(){
+  hideIndice();
+  say("ai","Avant d'enregistrer, récapitulons : vous pouvez me répéter la réservation complète ?","（登记之前对一下：您能把完整预订复述一遍吗？）");
+  setIndice("une chambre ... pour ... nuits, avec le petit-déjeuner à emporter, et je pars à 7 heures le dernier jour","（一间……房住……晚，含打包早餐，最后一天 7 点离开）");
+  chips([{t:"Alors, une chambre simple pour deux nuits, avec le petit-déjeuner à emporter, et je pars à 7 heures le dernier jour."}]);
+}
+function phase4(t,v){
+  const need=[["nuit"],["chambre"],["petit"],[/7\s*h|7 heures|sept heures/]];
+  const got=need.filter(n=>n.some(k=>k instanceof RegExp?k.test(t):t.includes(k))).length;
+  if(got>=3){
+    say("ai","C'est tout à fait ça. Voici votre numéro de réservation : B-4-5-2. Bon séjour à Lyon !","（完全正确！您的预订号 B-452。祝里昂之行愉快！）");
+    S.done[4]=true;S.phase=5;paintSteps();setTimeout(startGamePage,900);return;
+  }
+  const idx=need.findIndex(n=>!n.some(k=>k instanceof RegExp?k.test(t):t.includes(k)));
+  const miss=["nuits（住几晚）","chambre（房型）","petit-déjeuner（早餐）","7 heures（几点走）"][idx];
+  say("ai","Presque ! Il manque : "+miss+". Répétez la réservation complète 🤔","（快对了！还缺："+miss+"。请复述完整订单）");
+}
+
+/* ============ 游戏三回合 ============ */
+let game={round:0,points:0,words:["le petit-déjeuner","la réception"],wi:0};
+function gameStart(){
+  sys("🎮 Le Grand Jeu de l'Hôtel · 酒店大闯关开始！");
+  say("ai","Bravo pour votre réservation ! Maintenant, c'est l'heure du Grand Jeu de l'Hôtel. Trois manches, des points à gagner — c'est parti !","（订房成功！现在是酒店大闯关时间，三回合赢积分——开始！）");
+  setTimeout(manche1,900);
+}
+function paintGame(name){sys("🎮 "+name+" · Score : "+game.points);}
+function manche1(){
+  game.round=1;paintGame("Manche 1 · Description interdite");
+  say("ai","MANCHE 1 : Je pense à un mot de l'hôtel. Décrivez-le, mais interdiction de le dire ! Premier mot : « "+game.words[0]+" » !","（第 1 回合：描述酒店词汇，禁止说出这个词本身！第一个：早餐）");
+  setIndice("C'est le matin, on mange... des croissants, de la confiture...","（描述提示：早上的、吃的……）");
+  chips([{t:"C'est le matin, on mange des croissants et de la confiture."}]);
+}
+function manche2(){
+  game.round=2;paintGame("Manche 2 · Phrase-docteur");
+  const patient=S.errors.length?S.errors[0]:"Je vouloir réserver une chambre.";
+  S.gamePatient=patient;
+  say("ai","MANCHE 2 : Docteur des phrases ! Voici une phrase malade entendue aujourd'hui : « "+patient+" ». Guérissez-la !","（第 2 回合：句子医生！今天听到的病句，请治好它！）");
+  setIndice("conditionnel : je voudrais…","（提示：条件式 je voudrais）");
+  chips([{t:patient.replace(/vouloir/,"voudrais").replace(/de libre/,"libre")}]);
+}
+function manche3(){
+  game.round=3;paintGame("Manche 3 · Changement de rôle");
+  say("ai","MANCHE 3 : Changement de rôle ! Maintenant c'est moi, le client, et c'est VOUS, la réceptionniste. Je suis pressé — posez-moi vos trois questions pour réserver. Vite vite !","（第 3 回合：角色互换！我是赶时间的客人，你是前台——快问我三个问题！）");
+  hideIndice();S.gameQ=0;
+  chips([{t:"Pour combien de nuits ?"},{t:"Une chambre simple ou double ?"},{t:"Vous voulez le petit-déjeuner ?"},{t:"Vous partez à quelle heure ?"}]);
+}
+function gameInput(t,v){
+  if(game.round===1){
+    if(t.includes("matin")||t.includes("croissant")||t.includes("mange")||t.includes("confiture")||t.includes("comptoir")||t.includes("accueille")){
+      game.points++;say("ai","C'est ça ! "+game.words[game.wi]+" ! +1 point 🎉","（答对！+1 分）");
+      game.wi++;
+      if(game.wi>=game.words.length){setTimeout(manche2,900);}
+      else{setTimeout(()=>{say("ai","Prochain mot : « "+game.words[game.wi]+" » ! Décrivez-le !","（下一个词！描述它！）");setIndice("C'est là qu'on accueille les clients, il y a un comptoir...","（接待客人的地方，有柜台）");chips([{t:"C'est là qu'on accueille les clients, il y a un comptoir."}]);},900);}
+    }else{say("ai","Hmm... continuez, décrivez-le ! Où ? Quand ? 🤔","（继续描述！在哪里？什么时候？）");}
+    return;
+  }
+  if(game.round===2){
+    if(t.includes("voudrais")||t.includes("chambre libre")||t.includes("sommes")){
+      game.points++;say("ai","La phrase est guérie ! +1 point 🎉","（句子治好了！+1 分）");
+      setTimeout(manche3,900);
+    }else{say("ai","Encore malade ! Aidez-vous de l'indice 🤔","（还病着！用提示想想）");}
+    return;
+  }
+  if(game.round===3){
+    if((t.includes("combien")||t.includes("quelle")||t.includes("quel")||t.includes("vous voulez"))){
+      S.gameQ=(S.gameQ||0)+1;game.points++;
+      say("ai","Deux nuits ! Une chambre double ! Oui, avec le petit-déj ! "+(S.gameQ>=2?"Alors... c'est réservé ? Vous êtes une vraie réceptionniste ! 🎉":"Et ensuite ? Encore une question !"),"（两晚！大床房！要早餐！——继续问！）");
+      if(S.gameQ>=2){setTimeout(finish,1200);}
+    }else{
+      say("ai","Vite ! Une question ! Pour combien de... ? 🤔","（快！问问题！住几……？）");
+    }
+  }
+}
+function finish(){
+  say("ai","Et le gagnant est... VOUS ! "+game.points+" points ! Bravo, vous savez maintenant réserver une chambre comme une vraie professionnelle !","（获胜者是……你！"+game.points+" 分！你现在能像专业人士一样订房了！）");
+  sys("✅ 训练完成。得分 "+game.points+" ｜ 纠错跟读 "+S.errors.length+" 处 ｜ 建议复习：条件式 je voudrais · Est-ce que je peux... · pour combien de nuits");
+  chips([]);
+}
+
+/* ============ 独立游戏页（Le Grand Jeu · 挑战向） ============
+   R1 听描述认图（AI 固定台词描述，4 张实景图点选，20s）·
+   R2 病句医生（病历卡，打出治愈句，25s，2 次失败亮答案）·
+   R3 抢答前台（客人需求气泡，15s 内问中关键词）· 满分 9 → 星级结算 */
+const GP={round:0,score:0,timer:null,sub:0,fails:0,pool:[],wi:0,demands:[],di:0};
+const gpWords=[
+ {w:"la réception",img:"g_reception.jpg",bottom:false,d:"On m'accueille ici, il y a un comptoir et une personne qui sourit derrière.",dz:"客人们在这里被接待——有柜台，后面有微笑的人。"},
+ {w:"l'escalier",img:"g_escalier.jpg",bottom:false,d:"On monte avec ça pour aller aux chambres. Il est tout en courbe, très élégant !",dz:"上楼去客房要用它——弯弯的，非常优雅。"},
+ {w:"la chambre",img:"g_chambre.jpg",bottom:true,d:"C'est là qu'on dort à l'hôtel. Il y a un grand lit et une fenêtre avec des rideaux.",dz:"在酒店睡觉的地方——有大床和带窗帘的窗。"},
+ {w:"le restaurant",img:"g_restaurant.jpg",bottom:false,d:"C'est là qu'on mange. Il y a des tables, des chaises et une grande tapisserie.",dz:"吃饭的地方——有桌子椅子和大挂毯。"}
+];
+const gpPatients=[
+ {bad:"Je veux réserver une chambre pour trois personne.",sick:"personne",check:t=>t.includes("voudrais")&&t.includes("personnes"),good:"Je voudrais réserver une chambre pour trois personnes.",hint:"条件式 voudrais + 复数 personnes",why:"je veux → je voudrais（礼貌）；trois personne → trois personnes（复数）"},
+ {bad:"Un chambre pour deux nuit, s'il vous plaît.",sick:"Un chambre / deux nuit",check:t=>t.includes("une chambre")&&t.includes("nuits"),good:"Une chambre pour deux nuits, s'il vous plaît.",hint:"une chambre + deux nuits",why:"chambre 阴性用 une；deux nuit → deux nuits（复数）"},
+ {bad:"Bonjour, je suis 25 ans, je pars demain.",sick:"je suis 25 ans",check:t=>t.includes("j'ai")||/\bj\s*'?\s*ai\b/.test(t),good:"Bonjour, j'ai 25 ans, je pars demain.",hint:"年龄用 avoir：j'ai",why:"说年龄用 j'ai ... ans，不用 je suis"}
+];
+const gpDemands=[
+ {d:"Bonjour ! Je suis très pressé ! Je veux réserver une chambre, vite vite !",dz:"（您好！我赶时间！我要订房，快！）",need:"问他住几晚",check:t=>t.includes("nuit")&&t.includes("combien"),good:"Deux nuits !",gz:"两晚！",start:"Pour combien de…"},
+ {d:"Oui oui, mais je ne sais pas encore... demandez-moi ce qu'il faut !",dz:"（对对，但我还没说……你该问什么就问！）",need:"问他要什么房型",check:t=>t.includes("simple")||t.includes("double")||t.includes("twin"),good:"Une chambre double !",gz:"大床房！",start:"Une chambre simple ou…"},
+ {d:"C'est noté. Et pour le matin, je pars très tôt !",dz:"（记下了。早上我要很早走！）",need:"问他要不要早餐",check:t=>t.includes("petit"),good:"Oui, avec le petit-déj à emporter !",gz:"要，打包早餐！",start:"Vous voulez le…"}
+];
+function gpBgSet(img,bottom){const b=$("gpBg");b.className=bottom?"posBottom":"";b.style.backgroundImage=`url(assets/${img})`;}
+function gpLampsPaint(){[...$("gpLamps").children].forEach((l,i)=>{l.className="gpLamp"+(i<GP.round-1?" ok":(i===GP.round-1?" cur":""));});}
+function gpScorePaint(){$("gpScore").textContent=GP.score+" 分";}
+function gpTimer(sec,onEnd){
+  gpStopTimer();const f=$("gpTimerFill"),n=$("gpTimerNum");if(!f)return;
+  const start=Date.now();const total=sec*1000;
+  GP.timer=setInterval(()=>{
+    const left=Math.max(0,total-(Date.now()-start));
+    f.style.width=(left/total*100)+"%";n.textContent=Math.ceil(left/1000)+" s";
+    if(left<=0){gpStopTimer();onEnd&&onEnd();}
+  },100);
+}
+function gpStopTimer(){if(GP.timer){clearInterval(GP.timer);GP.timer=null;}}
+function gpPanel(html){$("gpPanel").innerHTML=html;}
+function gpSpeakEl(el,fr){speak(fr);}
+function startGamePage(){
+  gpStopTimer();
+  GP.round=0;GP.score=0;GP.sub=0;GP.fails=0;GP.wi=0;GP.di=0;
+  GP.pool=[...gpWords].sort(()=>Math.random()-.5).slice(0,3);
+  $("gamePage").style.display="flex";
+  gpLampsPaint();gpScorePaint();
+  roundG1();
+}
+function quitGamePage(){gpStopTimer();$("gamePage").style.display="none";}
+/* —— R1 听描述认图 —— */
+function roundG1(){
+  GP.round=1;gpLampsPaint();
+  gpBgSet("bg_r1.jpg",true);
+  const it=GP.pool[GP.wi];
+  gpPanel(`
+    <div id="gpRoundTag">Manche 1 · Écoute et trouve · 听描述认图</div>
+    <div id="gpPrompt">« ${it.d} »</div>
+    <div id="gpPromptZh">${it.dz} —— C'est quoi ? 点出正确的图（20 秒）</div>
+    <div id="gpTimerWrap"><div id="gpTimerBar"><div id="gpTimerFill"></div></div><div id="gpTimerNum">20 s</div></div>
+    <div id="gpOpts">${gpWords.map(o=>`<div class="gpOpt${o.bottom?" bottom":""}" data-w="${o.w}" style="background-image:url(assets/${o.img})"><div class="gpOptName">${o.w}</div></div>`).join("")}</div>`);
+  gpSpeakEl(null,it.d);
+  gpTimer(20,()=>judgeG1(null));
+  [...$("gpOpts").children].forEach(el=>el.onclick=()=>judgeG1(el.dataset.w,it===undefined?null:el));
+}
+function judgeG1(choice,el){
+  if(GP.round!==1||!GP.pool[GP.wi])return;
+  gpStopTimer();
+  const it=GP.pool[GP.wi];const opts=[...$("gpOpts").children];
+  opts.forEach(o=>{o.onclick=null;if(o.dataset.w===it.w)o.classList.add("right");else if(o===el)o.classList.add("wrong");});
+  const ok=choice===it.w;
+  if(ok){GP.score++;gpScorePaint();}
+  gpPanel($("gpPanel").innerHTML.replace('<div id="gpTimerWrap">','<div id="gpTimerWrap" style="display:none">'));
+  $("gpPromptZh").textContent=ok?"✅ Exact ! « "+it.w+" » +1 分":"❌ C'était « "+it.w+" »。（没答上/答错，0 分）继续！";
+  speak(ok?("Exact ! "+it.w+" !"):"Non. C'était "+it.w+".");
+  GP.wi++;
+  setTimeout(()=>{if(GP.wi>=GP.pool.length)roundG2();else roundG1();},ok?1200:1800);
+}
+/* —— R2 病句医生 —— */
+function roundG2(){
+  GP.round=2;gpLampsPaint();GP.sub=0;GP.fails=0;
+  gpBgSet("g_reception.jpg",false);
+  gpPatientShow();
+}
+function gpPatientShow(){
+  const p=gpPatients[GP.sub];
+  gpPanel(`
+    <div id="gpRoundTag">Manche 2 · Phrase-docteur · 病句医生（${GP.sub+1}/3）</div>
+    <div id="gpPrompt">Voici un patient. Guérissez la phrase ! 请治好这句"病句"，打出/说出正确版本（25 秒）</div>
+    <div id="gpTimerWrap"><div id="gpTimerBar"><div id="gpTimerFill"></div></div><div id="gpTimerNum">25 s</div></div>
+    <div id="gpPatient"><div class="stamp" id="gpStamp">❌</div><div class="sick">« ${p.bad.replace(p.sick,"<u>"+p.sick+"</u>")} »</div>
+      <div style="font-size:13px;color:#8a6a48;margin-top:6px">病历：${p.why}</div></div>
+    <div id="gpAns"></div>
+    <div id="gpInputRow"><input id="gsay" placeholder="Écrivez la phrase guérie… ou 🎤"><button id="gmic">🎤</button><button id="gsend">Soigner ✓</button></div>`);
+  gpSpeakEl(null,p.bad);
+  gpWireInput(p.check,25,()=>{
+    GP.fails++;
+    if(GP.fails>=2){
+      $("gpStamp").textContent="🩺";$("gpAns").textContent="La guérison : "+p.good+"（两次没治好——记住这个病！0 分）";
+      speak(p.good);gpStopInput();setTimeout(gpNextPatient,2600);
+    }else{$("gpAns").textContent="Encore malade ! Indice : "+p.hint+" 🤔";speak("Encore malade !");}
+  });
+}
+function gpNextPatient(){
+  GP.fails=0;GP.sub++;
+  if(GP.sub>=gpPatients.length)roundG3();else gpPatientShow();
+}
+/* —— R3 抢答前台 —— */
+function roundG3(){
+  GP.round=3;gpLampsPaint();GP.di=0;
+  gpBgSet("g_escalier.jpg",false);
+  gpDemandShow();
+}
+function gpDemandShow(){
+  const d=gpDemands[GP.di];
+  gpPanel(`
+    <div id="gpRoundTag">Manche 3 · Changement de rôle · 抢答前台（${GP.di+1}/3）</div>
+    <div id="gpPrompt">Vous êtes la réceptionniste ! Le client arrive — posez LA bonne question avant la fin du chrono ! 你当前台，在倒计时内问出客人需要的那个问题（22 秒）</div>
+    <div id="gpDemand">🤵 ${d.d}</div>
+    <div id="gpTimerWrap"><div id="gpTimerBar"><div id="gpTimerFill"></div></div><div id="gpTimerNum">22 s</div></div>
+    <div id="gpAns"></div>
+    <div id="gpInputRow"><input id="gsay" placeholder="${d.start}… ou 🎤"><button id="gmic">🎤</button><button id="gsend">Demander ➤</button></div>`);
+  gpSpeakEl(null,d.d);
+  gpWireInput(d.check,22,()=>{
+    $("gpAns").textContent="⏰ Trop tard ! Le client s'impatiente… +0 分，下一问！";speak("Trop tard !");
+    gpShowHint("该问：<strong>"+d.need+"</strong>　→　"+(d.good||"")+"（"+d.gz+"）");
+    gpStopInput();setTimeout(gpNextDemand,3200);
+  });
+}
+function gpNextDemand(){
+  GP.di++;
+  if(GP.di>=gpDemands.length)gpResult();else gpDemandShow();
+}
+/* —— 输入接线（独立于主对话） —— */
+let grec=null,grecOn=false;
+function gpWireInput(check,sec,onTimeout){
+  const say=$("gsay"),send=$("gsend"),mic=$("gmic");
+  send.onclick=()=>gpJudge(check);
+  say.onkeydown=e=>{if(e.key==="Enter")gpJudge(check);};
+  mic.onclick=()=>{
+    if(!grec){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+      if(!SR){mic.style.display="none";return;}
+      grec=new SR();grec.lang="fr-FR";grec.interimResults=false;grec.continuous=false;
+      grec.onresult=e=>{say.value=e.results[0][0].transcript;gpJudge(check);};
+      grec.onend=()=>{grecOn=false;mic.classList.remove("rec");};}
+    if(grecOn){grec.stop();return;}
+    try{grec.start();grecOn=true;mic.classList.add("rec");}catch(e){}
+  };
+  say.focus();
+  gpTimer(sec,onTimeout);
+}
+function gpStopInput(){const s=$("gsay"),b=$("gsend");if(s)s.disabled=true;if(b)b.disabled=true;}
+function gpJudge(check){
+  if(GP.round<2)return;
+  const raw=$("gsay").value.trim();if(!raw)return;
+  $("gsay").value="";const t=norm(raw);
+  gpStopTimer();
+  if(check(t)){
+    GP.score++;gpScorePaint();
+    if(GP.round===2){const p=gpPatients[GP.sub];$("gpStamp").textContent="✅";$("gpAns").textContent="Guérie ! +1 分 → "+p.good;speak("Parfait, la phrase est guérie !");$("gsend").disabled=true;setTimeout(gpNextPatient,1700);}
+    else{const d=gpDemands[GP.di];$("gpAns").textContent="🤵 "+d.good+" "+d.gz+" +1 分";gpShowHint("💡 这道题的关键：问「<strong>"+d.need+"</strong>」就能让客人说出「"+d.good+"」");speak(d.good);$("gsend").disabled=true;setTimeout(gpNextDemand,2600);}
+  }else{
+    if(GP.round===2){GP.fails++;const p=gpPatients[GP.sub];
+      if(GP.fails>=2){$("gpAns").textContent="La guérison : "+p.good+"（0 分）——记住这个病！";speak(p.good);$("gsend").disabled=true;setTimeout(gpNextPatient,2600);}
+      else{gpTimer(25,()=>{$("gpAns").textContent="⏰ La guérison : "+p.good+"（0 分）";gpStopInput();setTimeout(gpNextPatient,2200);});$("gpAns").textContent="Encore malade ! Indice : "+p.hint+" 🤔";speak("Encore malade !");}}
+    else{const d=gpDemands[GP.di];
+      gpTimer(22,()=>{$("gpAns").textContent="⏰ Trop tard ! +0 分";gpStopInput();gpShowHint("该问：<strong>"+d.need+"</strong>　→　"+(d.good||"")+"（"+d.gz+"）");setTimeout(gpNextDemand,3200);});
+      $("gpAns").textContent="Le client attend une autre question… 🤔";gpShowHint("该问：<strong>"+d.need+"</strong>　→　"+(d.good||"")+"（"+d.gz+"）");speak("Et ensuite ?");}}
+}
+/* 提示：答对/超时后出现「💡 看提示」按钮，默认收起，点开才看内容 */
+function gpShowHint(html){
+  const ans=$("gpAns");if(!ans)return;
+  let w=document.getElementById("gpHint");
+  if(!w){w=document.createElement("div");w.id="gpHint";ans.parentNode.insertBefore(w,ans.nextSibling);}
+  w.innerHTML='<button id="gpHintBtn" type="button">💡 看提示</button><div id="gpHintBody">'+html+'</div>';
+  w.style.display="block";
+  w.querySelector("#gpHintBtn").onclick=()=>{
+    const b=w.querySelector("#gpHintBody");
+    if(b.style.display==="block"){b.style.display="none";w.querySelector("#gpHintBtn").textContent="💡 看提示";}
+    else{b.style.display="block";w.querySelector("#gpHintBtn").textContent="🔽 收起提示";}
+  };
+}
+/* —— 结算 —— */
+function gpResult(){
+  GP.round=4;gpLampsPaint();gpBgSet("bg_fin.jpg",true);
+  const stars=GP.score>=9?"⭐⭐⭐":GP.score>=6?"⭐⭐":GP.score>=3?"⭐":"☆";
+  const recap=(S.errors.length?("本场被纠错的句子：<br>"+S.errors.map(e=>"· "+e).join("<br>")):"本场没有被纠错——非常干净！");
+  gpPanel(`<div id="gpResult">
+    <div id="gpRoundTag">Résultats · 结算</div>
+    <div id="gpStars">${stars}</div>
+    <div id="gpBigScore">${GP.score}<span style="font-size:24px"> / 9</span></div>
+    <div style="font-size:17px;margin-top:6px">${GP.score>=9?"Réceptionniste en OR ! 金牌前台！":GP.score>=6?"Très bien ! 很棒！":GP.score>=3?"Pas mal ! 继续练！":"On réessaie ? 再来一次！"}</div>
+    <div id="gpRecap">${recap}</div>
+    <button class="gpBtn" id="gpReplay">🔁 Rejouer 再来一局</button>
+    <button class="gpBtn" id="gpHome">🏨 Terminer 回到酒店</button>
+  </div>`);
+  speak("Et le gagnant est... vous ! "+GP.score+" points !");
+  $("gpReplay").onclick=startGamePage;
+  $("gpHome").onclick=()=>{quitGamePage();finish();};
+}
+$("gpQuit").onclick=()=>{gpStopTimer();quitGamePage();finish();};
+
+/* ============ 娱乐者模式（divertisseur）============
+   迁移自抖音／小红书真实爆款玩法：盲盒/抽卡、情景剧本杀、反转短剧/故意说错。
+   全部复用现有对话引擎（say/chips/card/sys/correct/localErrors/TTS/🎤），不破坏正经流程。 */
+function clearLog(){logEl.innerHTML="";history.length=0;renderHistory();$("cards").innerHTML="";chips([]);try{hideIndice();}catch(e){}}
+/* 娱乐者模式照片背景：进入游戏时把 CSS 大堂换成实景照片，与主画面区分开 */
+function dScene(img){const sc=$("scene");sc.classList.add("dmode");sc.style.backgroundImage=`url(assets/${img})`;}
+function dSceneClear(){const sc=$("scene");sc.classList.remove("dmode");sc.style.backgroundImage="";}
+/* 逐句引导：右下角背景变暗，句子逐条淡入；全部展示后亮出「开始」按钮，点击再继续答题。
+   lines: [{t:"文本", k:[起始,长度]?可选高亮区间}...] 或纯字符串数组 */
+function typeIntro(title,lines,done){
+  const mask=$("typeIntroMask"),box=$("typeIntroBox");
+  mask.style.display="block";box.style.display="block";
+  box.querySelector(".tl").textContent=title;
+  const body=box.querySelector(".tl-body");body.innerHTML="";
+  const start=$("typeIntroStart");start.classList.remove("on");
+  const items=(typeof lines[0]==="string"?lines.map(t=>({t})):lines);
+  let i=0;
+  function next(){
+    if(i>=items.length){start.classList.add("on");start.onclick=()=>{mask.style.display="none";box.style.display="none";done&&done();};return;}
+    const it=items[i++];
+    const d=document.createElement("div");d.className="tl-line";
+    let html="";
+    if(it.k&&it.k.length===2){const a=it.t.slice(0,it.k[0]),b=it.t.slice(it.k[0],it.k[0]+it.k[1]),c=it.t.slice(it.k[0]+it.k[1]);
+      html=(a?`<span>${a}</span>`:"")+(b?`<span class="k">${b}</span>`:"")+(c?`<span>${c}</span>`:"");}
+    else html=`<span>${it.t}</span>`;
+    d.innerHTML=html;body.appendChild(d);
+    setTimeout(()=>d.classList.add("on"),30);
+    setTimeout(next,1820);
+  }
+  next();
+}
+function showHub(){
+  S.game=null;S.mode="divert";S.catchRound=false;
+  $("hub").style.display="flex";$("intro").style.display="";$("intro").classList.add("hidden");stepsEl.style.display="none";
+  $("hubBack").style.display="inline-block";clearLog();
+  $("hubScore").textContent = divertScore>0
+    ? ("🏆 娱乐者积分："+divertScore+" 分 ｜ 已玩："+divertLog.join("、"))
+    : "🏆 娱乐者积分：0 分（通关任意玩法得 1 分）";
+  const cards=[
+    {ic:"🎲",ti:"盲盒房客",de:"抽一位神秘客人，你当前台——提问摸清 TA 的几晚、房型、特别需求，练「提问」。",fn:startGuest},
+    {ic:"🕵️",ti:"酒店小剧本杀",de:"302 房金项链失窃！问出 3 条线索，指认真凶。",fn:startMystery},
+    {ic:"🌀",ti:"反转小剧场",de:"订房一路反转，最后一关：抓出 AI 故意说错的句子。",fn:startTwist}
+  ];
+  const hc=$("hubCards");hc.innerHTML="";
+  cards.forEach(c=>{const d=document.createElement("div");d.className="hubcard";
+    d.innerHTML=`<div class="ic">${c.ic}</div><div class="ti">${c.ti}</div><div class="de">${c.de}</div>`;
+    d.onclick=()=>c.fn();hc.appendChild(d);});
+}
+function hideHub(){$("hub").style.display="none";}
+function endGame(name,points){
+  divertScore+=points;if(!divertLog.includes(name))divertLog.push(name);
+  S.game=null;
+  sys("🎭 "+name+" 完成！+"+points+" 分。当前积分 "+divertScore+" ｜ 1.6 秒后回大厅，或点左上「← 大厅」立刻回去。");
+  setTimeout(showHub,1600);
+}
+function divertInput(t,v){
+  if(S.game==="guest")guestInput(t,v);
+  else if(S.game==="mystery")mysteryInput(t,v);
+  else if(S.game==="twist")twistInput(t,v);
+  else fallback(t,v);
+}
+
+/* —— 游戏 1：盲盒房客（抽卡 / 文化盲盒） —— */
+const GUESTS=[
+ {tag:"🐢",name:"M. Tran",intro:"Bonjour ! Je m'appelle M. Tran. J'ai une petite tortue avec moi ! 🐢",introZh:"您好！我叫 Tran 先生，我带了一只小乌龟！",
+  qs:[{t:"Pour combien de nuits ?"},{t:"Une chambre simple ou double ?"},{t:"Est-ce que les animaux sont autorisés ?"}],
+  needs:[{k:["nuit","combien"],r:"Trois nuits, merci !",rz:"三晚，谢谢！"},
+         {k:["simple","double","twin","chambre"],r:"Une chambre simple, s'il vous plaît.",rz:"单人间，谢谢。"},
+         {k:["animal","tortue","autorisé","autoriser","chien","chat"],r:"Oh, ma tortue est très sage ! Elle peut rester dans la chambre ? 🐢",rz:"啊我的乌龟很乖！能留在房间吗？"}],
+  win:"Parfait ! Chambre simple pour 3 nuits, et votre tortue est la bienvenue. +1 🎉",winZh:"完美！三晚单人间，乌龟也欢迎。+1 分"},
+ {tag:"🎂",name:"Mlle Pop",intro:"Coucou ! C'est l'anniversaire secret de mon amie... chut ! 🤫🎂",introZh:"嗨！是我朋友的秘密生日……嘘！",
+  qs:[{t:"Pour combien de nuits ?"},{t:"Une chambre simple ou double ?"},{t:"Vous voulez une chambre calme pour la fête ?"}],
+  needs:[{k:["nuit","combien"],r:"Deux nuits !",rz:"两晚！"},
+         {k:["simple","double","twin","chambre"],r:"Une chambre double, s'il vous plaît.",rz:"双人间，谢谢。"},
+         {k:["fête","anniversaire","gâteau","cake","calme","secret"],r:"Oui, calme surtout — c'est une surprise ! 🤫",rz:"对，要安静——是惊喜！"}],
+  win:"Chambre double calme pour 2 nuits, surprise garantie ! +1 🎉",winZh:"两晚安静双人间，惊喜安排！+1 分"},
+ {tag:"🥢",name:"M. Lee",intro:"Moi... Lee. French... trois phrases seulement. 🥢 *fait un signe*",introZh:"我……Lee。法语……只会三句。",
+  qs:[{t:"Pour combien de nuits ?"},{t:"Une chambre simple ou double ?"},{t:"Comment vous appelez-vous ?"}],
+  needs:[{k:["nuit","combien"],r:"...nuit ? Trois.",rz:"……晚？三。"},
+         {k:["simple","double","twin","chambre"],r:"...chambre ? Simple.",rz:"……房？单人。"},
+         {k:["nom","appelle","name","lee"],r:"Lee ! *sourit*",rz:"Lee！*笑*"}],
+  win:"Très bien, M. Lee ! Chambre simple pour 3 nuits. +1 🎉",winZh:"很好 Lee 先生！三晚单人间。+1 分"},
+ {tag:"👑",name:"Mme Roy",intro:"Bonjour. Je suis critique culinaire. Montrez-moi le menu du petit-déjeuner. 👑",introZh:"您好。我是美食评论家。给我看早餐菜单。",
+  qs:[{t:"Pour combien de nuits ?"},{t:"Une chambre simple ou double ?"},{t:"Qu'est-ce qu'il y a au petit-déjeuner ?"}],
+  needs:[{k:["nuit","combien"],r:"Une semaine, merci.",rz:"一周，谢谢。"},
+         {k:["simple","double","twin","chambre"],r:"Une chambre double, s'il vous plaît.",rz:"双人间，谢谢。"},
+         {k:["petit","déjeuner","menu","petit-déjeuner"],r:"Des croissants, de la confiture, des jus... ça vous va ? 👑",rz:"可颂、果酱、果汁……行吗？"}],
+  win:"Chambre double pour une semaine, petit-déjeuner de critique validé ! +1 🎉",winZh:"一周双人间，评论家认证早餐！+1 分"}
+];
+function startGuest(){
+  hideHub();clearLog();dScene("d_guest.jpg");S.mode="divert";S.game="guest";
+  const gi=Math.floor(Math.random()*GUESTS.length);
+  S.guest={gi,done:GUESTS[gi].needs.map(()=>false)};
+  const g=GUESTS[gi];
+  typeIntro("🎲 盲盒房客 · 抽卡",[
+    {t:"抽到了 "+g.tag+" "+g.name+"！"},
+    {t:"TA 是你的客人——你现在是前台。",k:[0,6]},
+    {t:"用 B1 法语提问，摸清三件事：",k:[0,0]},
+    {t:"「住几晚」·「要什么房」·「特别需求」"},
+    {t:"下方有参考问句，点一下即可发送。"}
+  ],()=>{say("ai",g.intro,g.introZh);chips(g.qs);});
+}
+function guestInput(t,v){
+  const g=GUESTS[S.guest.gi];let hit=false;
+  for(let i=0;i<g.needs.length;i++){
+    if(S.guest.done[i])continue;
+    if(g.needs[i].k.some(k=>t.includes(k))){S.guest.done[i]=true;const c=GUEST_CHEERS[Math.floor(Math.random()*GUEST_CHEERS.length)];say("ai",c+" "+g.needs[i].r,"（"+c+"）"+g.needs[i].rz);hit=true;break;}
+  }
+  const got=S.guest.done.filter(Boolean).length;
+  if(got>=g.needs.length){say("ai",g.win,g.winZh);endGame("盲盒房客",1);return;}
+  if(!hit){say("ai","Pardon ? Posez-moi vos questions : combien de nuits, quel type de chambre, un besoin spécial ? 🤔","（没听懂～用下面的参考问句问我：几晚、什么房型、有没有特别需求？）",true);}
+  chips(g.qs);
+}
+const GUEST_CHEERS=["Très bien !","Parfait !","Excellent !","Avec plaisir !"];
+
+/* —— 游戏 2：酒店小剧本杀（情景剧本杀） —— */
+function startMystery(){
+  hideHub();clearLog();dScene("d_mystery.jpg");S.mode="divert";S.game="mystery";
+  S.mystery={done:[false,false,false],accuse:false};
+  typeIntro("🕵️ 酒店小剧本杀",[
+    {t:"302 房的金项链失窃了！"},
+    {t:"你当前台侦探，靠「疑问句」破案。"},
+    {t:"问出 3 条线索：在哪 · 什么时候 · 见过谁"},
+    {t:"线索齐了，最后指认真凶。"}
+  ],()=>{say("ai","Alerte ! J'ai perdu ma chaîne en or, chambre 302 ! Elle était là ce matin… retrouvez-la, je vous en prie ! 💛","（警报！我 302 房的金项链不见了！早上还在……请您一定找回来！）");chips([{t:"Où étiez-vous ?"},{t:"Quand l'avez-vous vue ?"},{t:"Avez-vous vu quelqu'un ?"}]);});
+}
+function mysteryInput(t,v){
+  const m=S.mystery;
+  if(m.accuse){
+    if(t.includes("femme de chambre")||t.includes("femme")){m.accuse=false;
+      say("ai","Exact ! C'est la femme de chambre — elle a mis la chaîne de côté pour le nettoyage. Retrouvée ! 🔍✅","（对！是清洁女工——她打扫时把项链收在了一边。找回来了！）");
+      endGame("酒店小剧本杀",1);return;}
+    if(t.includes("dubois")||t.includes("directeur")||t.includes("monsieur")||t.includes("mr")){say("ai","Non ! M. Dubois, c'est VOTRE chaîne… cherchez le vrai coupable ! 🤔","（不对！Dubois 先生，那是您自己的项链……找真凶！）",true);return;}
+    say("ai","Alors, qui c'est ? Dites : « C'est la femme de chambre ! » ou accusez quelqu'un d'autre. 🤔","（那是谁？说 C'est la femme de chambre，或指认别人。）",true);return;
+  }
+  if(!m.done[0]&&t.includes("où")){m.done[0]=true;say("ai","Je l'avais dans ma chambre après le petit-déjeuner.","（早餐后它在我的房间。）");}
+  else if(!m.done[1]&&(t.includes("quand")||t.includes("heure"))){m.done[1]=true;say("ai","Vers 9h30, au restaurant de l'hôtel.","（大约 9:30，在酒店餐厅。）");}
+  else if(!m.done[2]&&(t.includes("qui")||t.includes("vu")||t.includes("personne")||t.includes("femme de chambre"))){m.done[2]=true;say("ai","La femme de chambre est entrée à 10h pour nettoyer.","（清洁女工 10 点进来打扫了。）");}
+  else if(!m.done[0]||!m.done[1]||!m.done[2]){say("ai","Hmm, posez-moi : OÙ étiez-vous ? QUAND ? AVEZ-VOUS VU quelqu'un ? 🤔","（嗯，问我：你在哪？什么时候？见过谁？）",true);chips([{t:"Où étiez-vous ?"},{t:"Quand l'avez-vous vue ?"},{t:"Avez-vous vu quelqu'un ?"}]);return;}
+  if(m.done[0]&&m.done[1]&&m.done[2]){
+    m.accuse=true;
+    say("ai","Bon... la chaîne était dans ma chambre, vers 9h30, et la femme de chambre est entrée à 10h. Alors, d'après vous, QUI a pris la chaîne ? 🧐","（好……项链在我房间、9:30 还在、清洁女工 10 点进来——那依你看，是谁拿了项链？）");
+    sys("🔎 线索齐了！现在指认真凶：C'est qui ?");
+    chips([{t:"C'est la femme de chambre"},{t:"C'est M. Dubois"},{t:"C'est le directeur"}]);
+    return;
+  }
+  chips([{t:"Où étiez-vous ?"},{t:"Quand l'avez-vous vue ?"},{t:"Avez-vous vu quelqu'un ?"}]);
+}
+
+/* —— 游戏 3：反转小剧场（反转短剧 + 故意说错引评论） —— */
+function startTwist(){
+  hideHub();clearLog();dScene("d_twist.jpg");S.mode="divert";S.game="twist";S.twist=0;S.catchRound=false;
+  typeIntro("🌀 反转小剧场",[
+    {t:"订房之旅，一路反转！"},
+    {t:"用轻松的法语接话就行，别紧张。"},
+    {t:"最后一关：抓出 AI 故意说错的句子。"}
+  ],()=>{say("ai","Bonjour ! Votre chambre est prête... ah non — vous avez réservé dans NOTRE HÔTEL CONCURRENT ! 😱","（您好！房间好了……啊不——您订的是我们对手酒店！）");chips([{t:"C'est une blague ?"},{t:"Je suis au bon endroit, non ?"},{t:"Au secours !"}]);});
+}
+function twistInput(t,v){
+  if(S.catchRound){handleCatch(t,v);return;}
+  S.twist++;
+  if(S.twist===1){
+    say("ai","Blague à part — c'est bien ici ! Mais... panne d'électricité ! 🔌 On continue avec une lampe de poche.","（开玩笑的——就是这儿！不过……停电了！用手电筒继续。）");
+    chips([{t:"Pas de problème, on continue."},{t:"Ouf, j'ai eu peur !"}]);
+  } else if(S.twist===2){
+    say("ai","D'ailleurs... je suis le neveu du directeur ! 🤫 Donc votre chambre est gratuite.","（对了……我是老板的侄子！所以您房间免费。）");
+    chips([{t:"Génial, merci !"},{t:"Vraiment ? Incroyable !"}]);
+  } else if(S.twist===3){
+    say("ai","Au fait, je veux réserver une chambre pour trois personne.","（对了，我想订一间房给三个人。）");
+    sys("🔎 抓错句！AI 故意说错了——你能听出并改对吗？（personne → ?）");
+    chips([{t:"trois PERSONNES"},{t:"Je voudrais réserver une chambre pour trois personnes"},{t:"Aidez-moi"}]);
+    S.catchRound=true;return;
+  } else {
+    say("ai","Très bien, on avance ! 😄","（很好，继续！）");
+  }
+}
+function handleCatch(t,v){
+  if(t.includes("personnes")&&t.includes("trois")){
+    say("ai","Exact ! « trois personnes ». Vous avez trouvé l'erreur ! 🎉","（对！trois personnes。你抓到错误了！）");
+    endGame("反转小剧场",1);return;
+  }
+  if(t.includes("personne")){
+    say("ai","Non, écoutez bien : on dit « trois PERSONNES » (avec un s) ! 🤔","（不对，听好：要说 trois PERSONNES（加 s）！）",true);return;
+  }
+  say("ai","Indice : avec le chiffre 3, le mot « personne » prend un « s ». Essayez : « trois personnes ». 🤔","（提示：数字 3 后面 personne 要加 s。试试：trois personnes）",true);
+}
+
+/* 接线 */
+$("toggleIntro").onclick=()=>{const p=$("introMore"),b=$("toggleIntro");p.classList.toggle("show");b.textContent=p.classList.contains("show")?"收起详情 ▲":"📖 先了解详情（隐藏设定 · 词汇 · 怎么说话）";};
+$("startD").onclick=()=>{S.mode="divert";showHub();};
+$("backToIntro").onclick=()=>{$("hub").style.display="none";dSceneClear();$("intro").classList.remove("hidden");$("intro").style.display="";stepsEl.style.display="";$("hubBack").style.display="none";S.mode="reception";S.game=null;};
+$("hubBack").onclick=()=>{showHub();};
+$("start").addEventListener("click",()=>{S.mode="reception";S.game=null;dSceneClear();stepsEl.style.display="";$("hubBack").style.display="none";});
+</script>
+</body>
+</html>
