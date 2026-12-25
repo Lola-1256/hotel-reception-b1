@@ -6,48 +6,43 @@
 <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>À la réception de l'hôtel · 酒店订房 B1 口语训练 · v2.1</title>
+<title>À la réception de l'hôtel · 酒店订房 B1 口语训练 · v2.6</title>
 <style>
 :root{
   --ink:#2b2b2b; --sub:#6b7280; --line:#e5e7eb;
-  --accent:#3556c4; --accent-soft:#eef4ff;
+  --accent:#a9721c; --accent-soft:#faf1dd; --accent-bd:#e2c78c;
   --amber:#b45309; --amber-bg:#fffbeb; --amber-bd:#f5c98a;
   --red:#b42318; --red-bg:#fef2f2; --red-bd:#f3b6b6;
   --green:#166534; --green-bg:#f0fdf4; --green-bd:#a7dcb4;
 }
 *{box-sizing:border-box;margin:0;padding:0;}
 body{font-family:"Segoe UI","Microsoft YaHei",sans-serif;background:#ece9e2;color:var(--ink);height:100vh;overflow:hidden;}
-/* ---------- 场景 ---------- */
-#scene{position:relative;width:100%;height:100%;background:linear-gradient(180deg,#d9cbb4 0%,#e8ddc9 48%,#c9b892 49%,#b6a37c 100%);overflow:hidden;}
+/* ---------- 场景：实景前台照片虚化做背景，2D 立绘清晰凸出 ---------- */
+#scene{position:relative;width:100%;height:100%;background:#2b251f;overflow:hidden;}
 /* 开场进入：场景柔和淡入，避免瞬间硬切 */
 #scene.enter{animation:sceneIn 1.1s ease both;}
 @keyframes sceneIn{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:scale(1)}}
-#scene::before{content:"";position:absolute;top:0;left:0;right:0;height:48%;
-  background:
-   radial-gradient(circle at 12% 20%, rgba(255,255,255,.55) 0 34px, transparent 40px),
-   radial-gradient(circle at 22% 10%, rgba(255,255,255,.4) 0 18px, transparent 24px),
-   radial-gradient(circle at 85% 18%, rgba(255,255,255,.5) 0 30px, transparent 36px),
-   radial-gradient(circle at 70% 8%, rgba(255,255,255,.35) 0 16px, transparent 20px),
-   repeating-linear-gradient(90deg,#b99a6b 0 160px,#c4a677 160px 320px);}
-#scene::after{content:"";position:absolute;top:41%;left:0;right:0;height:8%;background:#7a5c3e;box-shadow:0 4px 0 #5f472e;}
-#desk{position:absolute;bottom:44%;left:0;right:0;height:9%;background:linear-gradient(180deg,#8a6a48,#6f5438);border-top:5px solid #a98a63;z-index:2;}
-#clock{position:absolute;top:9%;left:50%;transform:translateX(-50%);background:#fff;border:4px solid #7a5c3e;border-radius:12px;padding:6px 24px;font-size:16px;font-weight:800;color:#7a5c3e;z-index:3;letter-spacing:1.5px;}
-#bell{position:absolute;bottom:45%;left:26%;font-size:44px;z-index:3;filter:drop-shadow(0 3px 3px rgba(0,0,0,.25));}
-/* ---------- 立绘（放大居中偏左） ---------- */
-#sprite{position:absolute;bottom:42%;left:8%;height:52%;z-index:4;filter:drop-shadow(0 8px 10px rgba(0,0,0,.3));transition:transform .25s;}
+#scene::before{content:"";position:absolute;inset:-24px;z-index:0;
+  background:url(assets/g_reception.jpg) center 30%/cover no-repeat;
+  filter:blur(7px) brightness(.68) saturate(.95);transform:scale(1.06);}
+#scene::after{content:"";position:absolute;left:0;right:0;bottom:0;height:62%;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,transparent 0%,rgba(22,16,9,.38) 100%);}
+#clock{position:absolute;top:7.2%;left:50%;transform:translateX(-50%);background:rgba(24,18,11,.6);backdrop-filter:blur(8px);border:1.5px solid rgba(226,199,140,.42);border-radius:99px;padding:5px 20px;font-size:13.5px;font-weight:800;color:#e8cf92;z-index:3;letter-spacing:2px;box-shadow:0 6px 18px rgba(0,0,0,.35);}
+/* ---------- 立绘：清晰锐利、放大凸出于虚化背景之前 ---------- */
+#sprite{position:absolute;bottom:0;left:3.5%;height:80%;z-index:4;filter:drop-shadow(0 14px 28px rgba(0,0,0,.5)) brightness(1.05) saturate(1.06);transition:transform .25s;}
 #sprite.talk{animation:bob 1.8s ease-in-out infinite;}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-#nameplate{position:absolute;bottom:40%;left:16%;z-index:5;background:#fff;border:3px solid #7a5c3e;border-radius:10px;padding:5px 16px;font-size:16px;font-weight:800;color:#7a5c3e;box-shadow:0 3px 8px rgba(0,0,0,.15);}
-/* ---------- 顶栏 ---------- */
-#hud{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:14px;padding:10px 18px;background:rgba(255,255,255,.94);border-bottom:2px solid var(--line);}
-#hud .title{font-weight:800;font-size:17px;color:var(--accent);}
+#nameplate{position:absolute;bottom:3.2%;left:5%;z-index:5;background:rgba(24,18,11,.66);backdrop-filter:blur(8px);border:1.5px solid rgba(226,199,140,.5);border-radius:10px;padding:5px 16px;font-size:14px;font-weight:800;color:#e8cf92;box-shadow:0 4px 12px rgba(0,0,0,.35);}
+/* ---------- 顶栏（暗色玻璃，融入实景暗调） ---------- */
+#hud{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:14px;padding:10px 18px;background:rgba(22,17,11,.72);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.10);}
+#hud .title{font-weight:800;font-size:17px;color:#f0dfb6;letter-spacing:.5px;}
 #steps{display:flex;gap:6px;flex:1;}
-#steps .st{flex:1;height:10px;border-radius:99px;background:#e5e7eb;transition:background .3s;}
-#steps .st.done{background:var(--accent);}
-#steps .st.cur{background:#7ea0e8;}
-#hud button{font-size:13px;border:2px solid var(--accent);color:var(--accent);background:#fff;border-radius:99px;padding:5px 14px;cursor:pointer;font-weight:800;}
-#hud button:hover{background:var(--accent-soft);}
-#hud button.off{border-color:#d1d5db;color:#9ca3af;}
+#steps .st{flex:1;height:10px;border-radius:99px;background:rgba(255,255,255,.14);transition:background .3s;}
+#steps .st.done{background:#c8a24a;}
+#steps .st.cur{background:#e8cf92;box-shadow:0 0 8px rgba(232,207,146,.45);}
+#hud button{font-size:13px;border:2px solid rgba(226,199,140,.55);color:#f3e3b8;background:rgba(255,255,255,.05);border-radius:99px;padding:5px 14px;cursor:pointer;font-weight:800;}
+#hud button:hover{background:rgba(226,199,140,.16);}
+#hud button.off{border-color:rgba(255,255,255,.18);color:rgba(240,235,222,.38);}
 /* ---------- 手机弹窗（限制卡，更大） ---------- */
 #cards{position:absolute;top:64px;right:18px;width:330px;max-height:50%;overflow-y:auto;z-index:15;display:flex;flex-direction:column;gap:12px;}
 .card{border-radius:16px;padding:16px 18px;font-size:15.5px;line-height:1.6;box-shadow:0 8px 24px rgba(0,0,0,.2);animation:slidein .45s ease;border:3px solid;}
@@ -59,103 +54,188 @@ body{font-family:"Segoe UI","Microsoft YaHei",sans-serif;background:#ece9e2;colo
 .card .sol{display:block;width:100%;text-align:left;margin-top:10px;border:2px solid var(--amber-bd);background:#fff;border-radius:10px;padding:10px 12px;cursor:pointer;font-size:14px;line-height:1.5;}
 .card .sol:hover{background:var(--amber-bg);}
 .card .sol b{color:var(--amber);}
-/* ---------- 对话框（放大占满下半屏） ---------- */
-#dialog{position:absolute;left:0;right:0;bottom:0;height:44%;z-index:10;background:linear-gradient(180deg,rgba(253,246,233,.82) 0%,rgba(246,234,210,.78) 100%);backdrop-filter:blur(6px);border-top:6px solid rgba(122,92,62,.75);display:flex;flex-direction:column;padding:16px 24px 14px;box-shadow:0 -6px 30px rgba(0,0,0,.18);}
-#dialog::before{content:"";position:absolute;top:-6px;left:0;right:0;height:6px;background:repeating-linear-gradient(90deg,#a98a63 0 40px,#8a6a48 40px 80px);}
-#log{flex:1;overflow-y:auto;padding-right:8px;}
-.line{margin:9px 0;display:flex;flex-direction:column;}
+/* 限制卡：可手动收起 + 阶段完成后自动退场 */
+.card{position:relative;}
+.card .cardX{position:absolute;top:8px;right:10px;width:26px;height:26px;border:none;background:rgba(0,0,0,.07);color:#8a6a48;border-radius:9px;font-size:13px;line-height:1;cursor:pointer;font-weight:800;}
+.card .cardX:hover{background:rgba(0,0,0,.14);}
+.card.out{animation:cardOut .45s ease forwards;}
+@keyframes cardOut{to{transform:translateX(120%);opacity:0}}
+/* 步骤引导条：始终显示当前阶段 + 下一步该做什么 */
+#guide{position:absolute;top:12.5%;left:3.5%;z-index:14;display:flex;align-items:center;gap:9px;background:rgba(24,18,11,.66);backdrop-filter:blur(10px);border:1.5px solid rgba(226,199,140,.4);border-radius:12px;padding:9px 15px;font-size:13.5px;font-weight:700;color:#efe0b8;max-width:46%;box-shadow:0 6px 18px rgba(0,0,0,.3);line-height:1.5;}
+#guide:empty{display:none;}
+#guide .gnum{flex:0 0 auto;color:#e8cf92;letter-spacing:.5px;}
+#guide.fin{border-color:rgba(126,200,132,.5);}
+#guide.fin .gnum{color:#9fdca6;}
+/* ---------- 聊天流：独占右侧一列，立绘左侧舞台永不被遮挡 ---------- */
+#log{position:absolute;left:39%;right:clamp(12px,3vw,48px);bottom:calc(3.4% + 156px);max-height:56%;overflow-y:auto;z-index:10;display:flex;flex-direction:column;padding:8px 10px 8px 6px;scrollbar-width:none;}
+#log::-webkit-scrollbar{width:0;height:0;}
+.line{display:flex;flex-direction:column;margin:5px 0;}
 .line.history{display:none;}
 .line.history.showAll{display:flex;}
-.line .w{font-size:12.5px;color:#8a6a48;margin-bottom:3px;font-weight:700;}
-.bub{max-width:86%;padding:13px 19px;border-radius:13px;font-size:22px;line-height:1.65;}
-.line.ai .bub{background:rgba(255,255,255,.86);border:2.5px solid #d8c9ab;border-top-left-radius:4px;align-self:flex-start;box-shadow:0 2px 6px rgba(122,92,62,.08);}
-.line.stu .bub{background:rgba(255,243,224,.88);border:2.5px solid #e5b887;border-top-right-radius:4px;align-self:flex-end;box-shadow:0 2px 6px rgba(122,92,62,.08);}
-.line .zh{font-size:15px;color:#8a6a48;margin-top:3px;}
-.line.ai .zh{align-self:flex-start;}
-.line.stu .zh{align-self:flex-end;}
-.line.sys .bub{background:#f3ecdd;border:2px dashed #c9b892;font-size:15px;color:#6b5233;align-self:center;max-width:92%;}
-/* 输入区 */
-#inputRow{display:flex;gap:10px;margin-top:10px;align-items:center;}
-#say{flex:1;border:3px solid #d8c9ab;border-radius:12px;padding:12px 16px;font-size:17px;outline:none;background:#fffdf8;}
-#say:focus{border-color:var(--accent);}
-#mic{border:3px solid var(--red-bd);background:#fff;color:var(--red);font-size:20px;border-radius:12px;padding:8px 16px;cursor:pointer;}
-#mic.rec{background:var(--red);color:#fff;animation:pulse 1s infinite;}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(180,35,24,.4)}50%{box-shadow:0 0 0 10px rgba(180,35,24,0)}}
-#send{border:none;background:var(--accent);color:#fff;font-weight:800;border-radius:12px;padding:12px 30px;font-size:16px;cursor:pointer;}
-#send:hover{background:#2a46a8;}
-#chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px;}
-.chip{font-size:13.5px;border:2px solid #c7d3f2;background:#fff;color:var(--accent);border-radius:99px;padding:5px 14px;cursor:pointer;}
-.chip:hover{background:var(--accent-soft);}
-.chip.bad{border-color:var(--red-bd);color:var(--red);}
-/* Indice */
-#indiceWrap{position:absolute;left:22px;bottom:46.5%;z-index:12;}
-#indiceBtn{border:3px dashed var(--amber-bd);background:var(--amber-bg);color:var(--amber);font-weight:800;font-size:15px;border-radius:12px;padding:10px 20px;cursor:pointer;box-shadow:0 5px 14px rgba(0,0,0,.15);}
-#indiceBtn:hover{background:#fef3c7;}
-#indiceBody{display:none;margin-top:10px;background:#fff;border:3px solid var(--amber-bd);border-radius:14px;padding:13px 16px;font-size:15px;line-height:1.6;width:310px;box-shadow:0 8px 24px rgba(0,0,0,.18);}
+.line.ai{align-self:flex-start;max-width:min(92%,560px);}
+.line.stu{align-self:flex-end;max-width:min(92%,560px);}
+.line.sys{align-self:center;max-width:94%;}
+.line .w{font-size:12px;color:#e8d7b0;text-shadow:0 1px 3px rgba(0,0,0,.65);margin-bottom:3px;font-weight:700;letter-spacing:.5px;}
+.line.stu .w{text-align:right;}
+.bub{padding:13px 18px;font-size:20px;line-height:1.6;border-radius:18px;box-shadow:0 8px 22px rgba(15,10,4,.4);}
+.line.ai .bub{background:rgba(34,26,17,.76);border:1.5px solid rgba(255,255,255,.16);border-bottom-left-radius:6px;backdrop-filter:blur(10px);color:#f6ecd9;}
+.line.stu .bub{background:rgba(126,88,44,.88);border:1.5px solid rgba(232,207,146,.32);border-bottom-right-radius:6px;backdrop-filter:blur(8px);color:#fff4dd;}
+.line.sys .bub{background:rgba(20,16,10,.62);border:1px dashed rgba(226,199,140,.6);color:#f3e3b8;font-size:14px;border-radius:12px;box-shadow:none;}
+.line .zh{font-size:14px;color:#d9c8a4;text-shadow:0 1px 3px rgba(0,0,0,.7);margin-top:3px;}
+.line.stu .zh{text-align:right;}
+/* ---------- 底部输入坞（悬浮玻璃条，对齐右列） ---------- */
+#dock{position:absolute;left:39%;right:clamp(12px,3vw,48px);bottom:3.4%;z-index:12;background:rgba(26,20,13,.66);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:10px 12px 8px;box-shadow:0 18px 44px rgba(0,0,0,.45);}
+#chips{display:flex;gap:8px;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px;scrollbar-width:none;}
+#chips::-webkit-scrollbar{display:none;}
+#chips:empty{display:none;}
+.chip{flex:0 0 auto;font-size:12.5px;border:1.5px solid rgba(226,199,140,.5);background:rgba(255,255,255,.08);color:#f3e3b8;border-radius:99px;padding:5px 13px;cursor:pointer;white-space:nowrap;}
+.chip:hover{background:rgba(226,199,140,.18);}
+.chip.bad{border-color:rgba(240,150,130,.6);color:#ffb9a3;}
+#inputRow{display:flex;gap:9px;margin-top:7px;align-items:center;}
+#say{flex:1;border:2px solid rgba(255,255,255,.22);border-radius:12px;padding:12px 16px;font-size:16.5px;outline:none;background:rgba(255,255,255,.94);color:#2b2118;min-width:0;}
+#say:focus{border-color:var(--accent-bd);}
+#mic{border:2px solid rgba(240,150,130,.5);background:rgba(255,255,255,.1);color:#ff9d84;font-size:19px;border-radius:12px;padding:9px 14px;cursor:pointer;}
+#mic.rec{background:#c0492f;color:#fff;animation:pulse 1s infinite;}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(192,73,47,.4)}50%{box-shadow:0 0 0 10px rgba(192,73,47,0)}}
+#send{border:none;background:var(--accent);color:#fff;font-weight:800;border-radius:12px;padding:12px 22px;font-size:15px;cursor:pointer;}
+#send:hover{background:#8a5c14;}
+#micHint{font-size:12px;color:#e8d9ba;margin-top:5px;}
+#micHint:empty{display:none;}
+/* Indice（收进输入坞，向上弹出） */
+#indiceWrap{position:relative;flex:0 0 auto;}
+#indiceBtn{border:2px dashed rgba(226,199,140,.65);background:rgba(226,199,140,.12);color:#f3d98a;font-weight:800;font-size:14px;border-radius:12px;padding:11px 13px;cursor:pointer;}
+#indiceBtn:hover{background:rgba(226,199,140,.22);}
+#indiceBody{display:none;position:absolute;bottom:calc(100% + 12px);left:0;width:min(300px,60vw);background:#fffdf6;border:2px solid var(--accent-bd);border-radius:14px;padding:12px 15px;font-size:14.5px;line-height:1.6;color:#2b2118;box-shadow:0 10px 30px rgba(0,0,0,.4);}
 #indiceBody.show{display:block;}
 #indiceBody b{color:var(--amber);}
 /* 跟读卡 */
 #overlay{position:absolute;inset:0;background:rgba(30,30,40,.5);z-index:30;display:none;align-items:center;justify-content:center;}
 #overlay.show{display:flex;}
 #corrCard{background:#fff;border-radius:20px;padding:32px 36px;width:560px;max-width:92%;box-shadow:0 12px 50px rgba(0,0,0,.35);text-align:center;}
-#corrCard .tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:1px;background:#f5f3ff;color:#5b3fbf;border:2px solid #d5c8f7;border-radius:99px;padding:5px 14px;margin-bottom:14px;}
+#corrCard .tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:1px;background:var(--accent-soft);color:var(--accent);border:2px solid var(--accent-bd);border-radius:99px;padding:5px 14px;margin-bottom:14px;}
 #corrCard .good{font-size:24px;font-weight:800;color:var(--green);margin:10px 0;}
 #corrCard .why{font-size:15px;color:var(--sub);line-height:1.8;margin-bottom:18px;}
 #corrCard button{border:none;background:var(--green);color:#fff;font-weight:800;border-radius:12px;padding:12px 30px;font-size:16px;cursor:pointer;}
-/* ---------- 开场页 ---------- */
-#intro{position:absolute;inset:0;z-index:40;background:linear-gradient(160deg,#fdfbf7 0%,#f2ede2 100%);display:flex;align-items:center;justify-content:center;overflow-y:auto;}
-#intro .box{max-width:760px;width:94%;background:#fff;border-radius:24px;box-shadow:0 14px 60px rgba(0,0,0,.14);padding:40px 44px;}
+/* ---------- 开场页：文字渐显 → 绕到立绘后方 → 模式选择（暖象牙白+金调） ---------- */
+#intro{position:absolute;inset:0;z-index:40;background:linear-gradient(165deg,#faf6ee 0%,#f2ebdc 52%,#eadfc6 100%);display:block;overflow-y:auto;}
+#intro.lock{overflow:hidden;}
+.plx{position:absolute;inset:0;pointer-events:none;}
+.plx-bg{z-index:0;}
+.plx-ttl{z-index:2;}
+#intro[data-ph="1"] .plx-ttl,#intro[data-ph="2"] .plx-ttl{z-index:1;}
+.plx-fig{z-index:3;}
+.plx-copy{z-index:4;}
+.plx-act{z-index:5;pointer-events:auto;}
+.ov-bgm{position:absolute;inset:0;background:url(assets/bg_r1.jpg) center 30%/cover no-repeat;opacity:.10;filter:sepia(.25) saturate(.8);}
+.ov-veil{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at 50% 36%,transparent 32%,rgba(120,96,60,.10) 100%);pointer-events:none;}
+.ov-fig{position:absolute;bottom:0;left:58%;height:52%;transform:translate(-50%,40px) scale(.96);opacity:0;filter:drop-shadow(0 18px 30px rgba(90,64,32,.28));transition:opacity .9s ease,transform .9s ease;}
+.ov-shadow{position:absolute;bottom:5px;left:58%;width:300px;height:26px;transform:translate(-50%,0);border-radius:50%;background:radial-gradient(ellipse,rgba(90,64,32,.22),transparent 70%);opacity:0;transition:opacity .9s ease;}
+#intro[data-ph="1"] .ov-fig,#intro[data-ph="2"] .ov-fig{opacity:1;transform:translate(-50%,0) scale(1);}
+#intro[data-ph="1"] .ov-shadow,#intro[data-ph="2"] .ov-shadow{opacity:1;}
+.ov-tlayer{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;}
+.ov-tinner{text-align:center;transition:transform 1s cubic-bezier(.22,.61,.36,1),opacity .9s ease,filter .9s ease;}
+#intro[data-ph="1"] .ov-tinner,#intro[data-ph="2"] .ov-tinner{transform:translateY(-7vh) scale(.55);opacity:.30;filter:blur(2px);}
+.ov-eyebrow{font-size:12.5px;letter-spacing:5px;color:#b08a3e;font-weight:700;margin-bottom:14px;opacity:0;transition:opacity 1s ease .05s;}
+.ov-tinner h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:46px;color:#3c3226;letter-spacing:3px;line-height:1.22;opacity:0;transform:translateY(26px);transition:opacity 1.1s ease .18s,transform 1.1s ease .18s,letter-spacing 1.1s ease .18s;}
+.ov-rule{width:64px;height:2px;background:linear-gradient(90deg,transparent,#c8a24a,transparent);margin:18px auto 0;opacity:0;transition:opacity 1s ease .4s;}
+.ov-sub{margin-top:14px;font-size:14px;letter-spacing:2px;color:#8a7a5e;opacity:0;transition:opacity 1s ease .5s;}
+#intro.play .ov-eyebrow{opacity:1;}
+#intro.play .ov-tinner h1{opacity:1;transform:none;letter-spacing:.5px;}
+#intro.play .ov-rule{opacity:1;}
+#intro.play .ov-sub{opacity:1;}
+.ov-copy{position:absolute;left:9%;top:30%;max-width:430px;width:42%;}
+.ov-copy p{font-size:16px;line-height:1.85;color:#4a4034;margin:0;opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease;}
+.ov-copy p:first-child{border-top:2px solid #c8a24a;padding-top:14px;}
+.ov-copy p + p{margin-top:10px;}
+.ov-copy p:nth-child(1){transition-delay:.30s;}
+.ov-copy p:nth-child(2){transition-delay:.50s;}
+.ov-copy p:nth-child(3){transition-delay:.70s;}
+#intro[data-ph="1"] .ov-copy p,#intro[data-ph="2"] .ov-copy p{opacity:1;transform:none;}
+.ov-actions{position:absolute;left:9%;bottom:11%;max-width:430px;width:42%;opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease;pointer-events:none;}
+#intro[data-ph="2"] .ov-actions{opacity:1;transform:none;pointer-events:auto;}
+.ov-actions .ihb{display:block;width:100%;margin-top:14px;}
+.ov-actions .ihb:first-child{margin-top:0;}
+.ov-hint{position:absolute;left:50%;bottom:4.5%;transform:translateX(-50%);z-index:6;font-size:12.5px;letter-spacing:2px;color:#a08a64;opacity:0;transition:opacity .8s ease 1.4s;pointer-events:none;white-space:nowrap;}
+#intro.play .ov-hint{opacity:.85;}
+#intro[data-ph="2"] .ov-hint{opacity:0;transition-delay:0s;}
 .moreBtn{display:block;margin:14px auto 0;background:none;border:none;color:var(--accent);font-size:14px;font-weight:700;cursor:pointer;text-decoration:underline;}
 .moreBtn:hover{opacity:.75;}
-.introMore{display:none;margin-top:18px;border-top:2px solid var(--accent-bd);padding-top:14px;text-align:left;}
+.introMore{display:none;margin-top:16px;background:rgba(255,255,255,.72);backdrop-filter:blur(8px);border:1px solid var(--accent-bd);border-radius:16px;padding:18px 20px;text-align:left;box-shadow:0 12px 34px rgba(60,45,20,.14);}
 .introMore.show{display:block;}
-#intro h1{font-size:30px;color:var(--accent);margin-bottom:6px;}
-#intro .fr-sub{color:var(--sub);font-size:15.5px;margin-bottom:22px;}
 #intro h2{font-size:15.5px;margin:18px 0 8px;}
 #intro p,#intro li{font-size:14.5px;line-height:1.9;color:#444;}
 #intro ul{padding-left:22px;}
 #vocab{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
-#vocab span{font-size:13.5px;background:var(--accent-soft);border:2px solid #c7d3f2;color:#2a4bb0;border-radius:99px;padding:5px 14px;}
-#start{margin-top:28px;width:100%;border:none;background:var(--accent);color:#fff;font-size:18px;font-weight:800;border-radius:14px;padding:16px;cursor:pointer;letter-spacing:1px;}
-#start:hover{background:#2a46a8;}
+#vocab span{font-size:13.5px;background:var(--accent-soft);border:2px solid var(--accent-bd);color:var(--accent);border-radius:99px;padding:5px 14px;}
+/* MagicUI InteractiveHoverButton：静止微光 + 悬停边框光束绕行 + 斜向扫光 */
+.ihb{position:relative;overflow:hidden;border-radius:14px;cursor:pointer;font-weight:800;letter-spacing:1px;isolation:isolate;background:var(--accent);color:#fff;border:none;font-size:17px;padding:15px 20px;}
+.ihb:hover{background:#8a5c14;}
+.ihb.ghost{background:rgba(255,255,255,.92);color:var(--accent);border:2px solid var(--accent-bd);}
+.ihb.ghost:hover{background:#fff;}
+.ihb .beam{position:absolute;inset:0;border-radius:inherit;padding:2px;opacity:0;transition:opacity .4s ease;pointer-events:none;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
+  background:conic-gradient(from var(--ba,0deg),transparent 0deg 318deg,#fff 342deg,#ffd97a 353deg,transparent 360deg);}
+.ihb:hover .beam{opacity:1;}
+.ihb.ghost .beam{background:conic-gradient(from var(--ba,0deg),transparent 0deg 315deg,var(--accent) 340deg,#e2c78c 352deg,transparent 360deg);}
+.ihb .sweep{position:absolute;inset:0;background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.5) 50%,transparent 58%);transform:translateX(-130%);transition:transform .9s ease;pointer-events:none;}
+.ihb:hover .sweep{transform:translateX(130%);}
+.ihb .idle{position:absolute;top:0;bottom:0;width:60px;background:linear-gradient(105deg,transparent,rgba(255,255,255,.14),transparent);transform:translateX(-160%);animation:ihbIdle 4.6s ease-in-out infinite;pointer-events:none;}
+.ihb.ghost .idle{background:linear-gradient(105deg,transparent,rgba(169,114,28,.10),transparent);}
+@keyframes ihbIdle{0%,55%{transform:translateX(-160%)}85%,100%{transform:translateX(560%)}}
 .hidden{display:none!important;}
 #micHint{font-size:12.5px;color:var(--sub);margin-top:4px;}
-/* 历史面板 */
-#histPanel{position:absolute;top:56px;left:18px;bottom:46%;width:420px;max-width:60%;z-index:25;background:rgba(255,252,245,.98);border:3px solid #c9b892;border-radius:16px;box-shadow:0 10px 36px rgba(0,0,0,.25);display:none;flex-direction:column;overflow:hidden;}
+/* 历史面板（暗色玻璃，对齐右列） */
+#histPanel{position:absolute;top:64px;left:39%;right:clamp(12px,3vw,48px);bottom:calc(3.4% + 156px);z-index:25;background:rgba(24,18,11,.9);backdrop-filter:blur(14px);border:1.5px solid rgba(226,199,140,.4);border-radius:16px;box-shadow:0 10px 36px rgba(0,0,0,.4);display:none;flex-direction:column;overflow:hidden;}
 #histPanel.open{display:flex;}
-#histPanel .ht{padding:10px 16px;font-weight:800;font-size:14px;color:#7a5c3e;background:#f3ecdd;border-bottom:2px solid #c9b892;}
+#histPanel .ht{padding:10px 16px;font-weight:800;font-size:14px;color:#e8cf92;border-bottom:1px solid rgba(255,255,255,.12);}
 #histPanel .hbody{flex:1;overflow-y:auto;padding:10px 14px;}
-.hline{margin:8px 0;font-size:14px;line-height:1.55;}
-.hline .hw{font-size:11px;font-weight:800;color:#8a6a48;}
-.hline.ai{border-left:3px solid #d8c9ab;padding-left:10px;}
+.hline{margin:8px 0;font-size:14px;line-height:1.55;color:#f0e6cf;}
+.hline .hw{font-size:11px;font-weight:800;color:#c9b384;}
+.hline.ai{border-left:3px solid rgba(255,255,255,.25);padding-left:10px;}
 .hline.stu{border-left:3px solid #e5b887;padding-left:10px;}
-.hline .hz{font-size:12px;color:#9ca3af;margin-top:2px;}
+.hline .hz{font-size:12px;color:#b3a37f;margin-top:2px;}
 /* ============ 手机适配（竖屏优先，触屏友好） ============ */
 @media (max-width:768px){
   body{height:100dvh;}
   #scene{height:100dvh;}
-  #sprite{height:30%;left:6%;bottom:56%;}
-  #nameplate{left:12%;bottom:53%;font-size:13px;padding:4px 10px;}
-  #bell{display:none;}
-  #clock{font-size:12px;padding:4px 12px;top:5%;}
+  #sprite{height:48%;left:0;bottom:10%;}
+  #nameplate{display:none;}
+  #clock{font-size:10px;padding:3px 12px;top:7.4%;letter-spacing:1.5px;}
+  #guide{top:11.5%;left:3%;right:3%;max-width:none;font-size:12px;padding:8px 12px;flex-wrap:wrap;}
   #hud{padding:8px 12px;gap:8px;}
   #hud .title{font-size:13px;}
   #hud button{font-size:11px;padding:4px 9px;}
   #steps{display:none;}
-  #dialog{height:56%;padding:12px 14px 10px;}
-  #log .bub,.bub{font-size:19px;padding:11px 15px;line-height:1.55;}
-  #say{font-size:16px;padding:12px 14px;}
-  #mic,#send{padding:11px 14px;font-size:16px;}
-  #mic{font-size:19px;}
-  #indiceWrap{left:10px;bottom:58%;}
-  #indiceBtn{padding:9px 14px;font-size:14px;}
-  #indiceBody{width:auto;left:10px;right:10px;}
+  #log{left:3%;right:3%;bottom:calc(2.2% + 158px);max-height:20%;padding:6px 10px;}
+  .line.ai,.line.stu{max-width:88%;}
+  .line.sys{max-width:82%;}
+  .bub{font-size:17px;padding:11px 14px;line-height:1.55;}
+  .line.sys .bub{font-size:12.5px;}
+  #dock{left:2%;right:2%;width:auto;bottom:2.2%;padding:8px 10px 6px;border-radius:15px;}
+  #say{font-size:16px;padding:11px 13px;}
+  #indiceBtn{padding:10px 11px;font-size:14px;}
+  #indiceBody{width:min(66vw,300px);font-size:13.5px;}
+  #mic{padding:9px 12px;font-size:18px;}
+  #send{padding:11px 16px;font-size:14px;}
   #cards{top:48px;right:3%;left:3%;width:auto;max-height:30%;}
   .card{font-size:14px;padding:13px 14px;}
-  #histPanel{top:42px;left:3%;right:3%;width:auto;max-width:none;bottom:56%;}
+  #histPanel{top:42px;left:3%;right:3%;width:auto;max-width:none;bottom:calc(2.2% + 162px);}
   #corrCard{padding:24px 20px;width:auto;}
   #corrCard .good{font-size:20px;}
-  #intro .box{padding:26px 20px;}
+  .ov-tinner h1{font-size:27px;letter-spacing:1.5px;}
+  .ov-eyebrow{letter-spacing:3px;font-size:11px;}
+  .ov-copy{left:7%;right:7%;top:24%;width:auto;max-width:none;}
+  .ov-copy p{font-size:14px;line-height:1.7;}
+  .ov-actions{left:5%;right:5%;width:auto;bottom:7%;}
+  .ov-fig{left:50%;height:42%;}
+  .ov-shadow{left:50%;width:220px;}
+  .ov-hint{font-size:11px;letter-spacing:1px;}
+}
+/* 矮屏手机保险：压缩聊天流底部偏移，确保立绘脸部仍不被遮挡 */
+@media (max-width:768px) and (max-height:640px){
+  #log{bottom:calc(2.2% + 120px);max-height:18%;}
+  #histPanel{bottom:calc(2.2% + 124px);}
 }
 
 /* 娱乐者模式 · 大厅 */
@@ -165,10 +245,10 @@ body{font-family:"Segoe UI","Microsoft YaHei",sans-serif;background:#ece9e2;colo
 #hubCards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:14px 0 26px;}
 .hubcard{border:3px solid var(--accent-bd);border-radius:18px;padding:18px 20px;cursor:pointer;background:var(--accent-soft);transition:.15s;}
 .hubcard:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(122,92,62,.18);background:#fff;}
-/* 娱乐者模式照片背景：覆盖 CSS 大堂，隐藏大堂装饰 */
+/* 娱乐者模式照片背景：隐藏主场景虚化照片层与立绘，由 sc 自身背景图接管 */
 #scene.dmode{background-size:cover;background-position:center 30%;background-repeat:no-repeat;}
 #scene.dmode::before,#scene.dmode::after{display:none;}
-#scene.dmode #desk,#scene.dmode #bell,#scene.dmode #clock,#scene.dmode #nameplate,#scene.dmode #sprite{display:none;}
+#scene.dmode #clock,#scene.dmode #nameplate,#scene.dmode #sprite{display:none;}
 .hubcard .ic{font-size:34px;}
 .hubcard .ti{font-weight:800;font-size:17px;margin:8px 0 4px;color:var(--ink);}
 .hubcard .de{font-size:13.5px;color:var(--sub);line-height:1.55;}
@@ -245,7 +325,6 @@ body{font-family:"Segoe UI","Microsoft YaHei",sans-serif;background:#ece9e2;colo
 @media(max-width:768px){
   #hub .box{padding:26px 20px;}
   #hubCards{grid-template-columns:1fr;}
-  #intro h1{font-size:24px;}
 }
 </style>
 </head>
@@ -260,19 +339,18 @@ body{font-family:"Segoe UI","Microsoft YaHei",sans-serif;background:#ece9e2;colo
     <button id="hubBack">← 大厅</button>
   </div>
   <div id="clock">HÔTEL BELLECOUR · LYON</div>
-  <div id="bell">🔔</div>
-  <div id="desk"></div>
+  <div id="guide"></div>
   <img id="sprite" src="assets/receptionist.png" alt="réceptionniste">
   <div id="nameplate">Mme Laurent · Réception</div>
   <div id="cards"></div>
-  <div id="indiceWrap">
-    <button id="indiceBtn">🔑 Indice</button>
-    <div id="indiceBody"></div>
-  </div>
-  <div id="dialog">
-    <div id="log"></div>
+  <div id="log"></div>
+  <div id="dock">
     <div id="chips"></div>
     <div id="inputRow">
+      <div id="indiceWrap">
+        <button id="indiceBtn" title="Indice · 提示">🔑</button>
+        <div id="indiceBody"></div>
+      </div>
       <input id="say" placeholder="Écrivez en français… ou cliquez 🎤 pour parler" autocomplete="off">
       <button id="mic" title="录音说话">🎤</button>
       <button id="send">Envoyer ➤</button>
@@ -281,13 +359,24 @@ body{font-family:"Segoe UI","Microsoft YaHei",sans-serif;background:#ece9e2;colo
   </div>
   <div id="histPanel"><div class="ht">📜 Historique · 对话历史</div><div class="hbody" id="histBody"></div></div>
   <div id="overlay"><div id="corrCard"></div></div>
-  <div id="intro">
-    <div class="box">
-      <h1>À la réception de l'hôtel</h1>
-      <div class="fr-sub">酒店订房 · B1 法语口语训练 · 你是客人，Mme Laurent 是里昂 Bellecour 酒店的前台</div>
-      <p style="font-size:16px;line-height:1.6">你到里昂旅行，去酒店前台 <strong>用法语订一间房</strong>。开口说 → 选房型 → 应对突发 → 复述订单。说错了，前台会<strong>停顿提示你</strong>，改对再继续。</p>
-      <button id="start">🛎️ COMMENCER · 开始订房 ➤</button>
-      <button id="startD" style="background:#fff;border:3px solid var(--accent-bd);color:var(--accent)">🎭 娱乐者模式 · 游戏化挑战</button>
+  <div id="intro" data-ph="0">
+    <div class="plx plx-bg"><div class="ov-bgm"></div></div>
+    <div class="ov-veil"></div>
+    <div class="plx plx-ttl"><div class="ov-tlayer"><div class="ov-tinner">
+      <div class="ov-eyebrow">HÔTEL BELLECOUR · LYON</div>
+      <h1>À la réception<br>de l'hôtel</h1>
+      <div class="ov-rule"></div>
+      <div class="ov-sub">酒店订房 · B1 法语口语训练</div>
+    </div></div></div>
+    <div class="plx plx-fig"><div class="ov-shadow"></div><img class="ov-fig" src="assets/receptionist.png" alt="réceptionniste"></div>
+    <div class="plx plx-copy"><div class="ov-copy">
+      <p>你到里昂旅行，走进 Bellecour 酒店的大堂——这一课，<strong>你就是那位客人</strong>。</p>
+      <p>用法语向前台 Mme Laurent 订一间房：开口说 → 选房型 → 应对突发 → 复述订单。</p>
+      <p>说错了？她会停顿提示你，改对再继续。B1 词汇，边住边学。</p>
+    </div></div>
+    <div class="plx plx-act"><div class="ov-actions">
+      <button id="start" class="ihb">🛎️ COMMENCER · 开始订房 ➤<span class="beam"></span><span class="sweep"></span><span class="idle"></span></button>
+      <button id="startD" class="ihb ghost">🎭 娱乐者模式 · 游戏化挑战<span class="beam"></span><span class="sweep"></span><span class="idle"></span></button>
       <button id="toggleIntro" class="moreBtn">📖 先了解详情（隐藏设定 · 词汇 · 怎么说话）</button>
       <div id="introMore" class="introMore">
         <h2>🎯 你的隐藏设定（对话中会以屏幕卡片提醒你）</h2>
@@ -303,7 +392,8 @@ body{font-family:"Segoe UI","Microsoft YaHei",sans-serif;background:#ece9e2;colo
         <h2>🎙️ 怎么说话？</h2>
         <p>点击输入框旁的 <strong>🎤 按钮</strong>直接<strong>说法语</strong>（推荐 Chrome 浏览器），系统会把你的话转成文字；也可以打字。说错了？前台会在出错的地方<strong>停顿、用疑问语气重复</strong>，等你自己改过来；改不过来她会说出正确句子，<strong>你跟读一遍</strong>才能继续办理。</p>
       </div>
-    </div>
+    </div></div>
+    <div class="ov-hint">◍ 滚动滚轮 · 或移动鼠标 · 继续</div>
   </div>
   <div id="hub">
     <div class="box">
@@ -385,6 +475,11 @@ const stepsEl=$("steps");
 S.phaseName.forEach(()=>{const d=document.createElement("div");d.className="st";stepsEl.appendChild(d);});
 function paintSteps(){[...stepsEl.children].forEach((d,i)=>{d.className="st"+(S.done[i]?" done":(i===S.phase?" cur":""));});}
 paintSteps();
+/* 步骤引导条：当前所处阶段 + 接下来要做什么；fin=true 时为"已完成"绿色态 */
+function setGuide(html,fin){const g=$("guide");g.innerHTML=html;g.classList.toggle("fin",!!fin);}
+/* 限制卡退场：不再需要时淡出移除（阶段完成 / 手动收起） */
+function fadeCard(c){if(!c||c.classList.contains("out"))return;c.classList.add("out");setTimeout(()=>c.remove(),480);}
+function dismissCards(){const holder=$("cards");if(!holder)return;holder.querySelectorAll(".card").forEach(fadeCard);}
 
 /* 语言切换 */
 $("langBtn").onclick=()=>{S.zh=!S.zh;$("langBtn").textContent=S.zh?"FR/中":"中/FR";document.querySelectorAll(".zh").forEach(z=>z.classList.toggle("hidden",!S.zh));};
@@ -425,10 +520,14 @@ function renderHistory(){
 $("histBtn").onclick=()=>{$("histPanel").classList.toggle("open");renderHistory();};
 function sys(fr){say("sys",fr,null);}
 
-/* 卡片：每次只显示一张限制卡——新卡出现时自动清掉旧卡，避免多卡堆叠把新卡顶到下面 */
+/* 卡片：每次只显示一张限制卡——新卡出现时自动清掉旧卡，避免多卡堆叠把新卡顶到下面
+   显示条件：仅在该阶段确实需要用户应对时弹出；用户应对后由流程自动收起（dismissCards）
+   也可点右上 ✕ 提前收起（当前任务已并入左上引导条，不会丢） */
 function card(type,title,fr,zh,sols){
   const c=document.createElement("div");c.className="card "+type;
   c.innerHTML=`<div class="ct">${title}</div><div>${fr}</div><div class="zh" style="font-size:13px;color:#9ca3af;margin-top:5px">${zh}</div>`;
+  const x=document.createElement("button");x.className="cardX";x.type="button";x.textContent="✕";x.title="我记住了，收起卡片";
+  x.onclick=()=>fadeCard(c);c.appendChild(x);
   if(sols){sols.forEach(s=>{const b=document.createElement("button");b.className="sol";b.innerHTML=`<strong>${s.k}.</strong> ${s.fr}<br><span style="color:#9ca3af;font-size:12.5px">${s.zh}</span>`;
     b.onclick=()=>{c.remove();S.flags.chosen=s.k;say("stu",s.fr,s.zh);setTimeout(()=>aiReactSolution(s.k),700);};c.appendChild(b);});}
   const holder=$("cards");
@@ -514,6 +613,7 @@ async function submit(){
         case 3: phase3(t,v); break;
         case 4: phase4(t,v); break;
         case 5: gameInput(t,v); break;
+        case 6: postFinish(t,v); break;
         default: fallback(t,v);
       }
     }catch(e){console.error(e);fallback(v.toLowerCase(),v);}
@@ -562,6 +662,7 @@ function begin(){
   setTimeout(()=>{
     say("ai","Bonjour ! Bienvenue à l'hôtel Bellecour. Vous désirez ?","您好！欢迎来到 Bellecour 酒店。您需要什么？");
     setIndice("réserver une chambre","（订一间房）");
+    setGuide("📍 <span class='gnum'>1/6 · Accueil 开场</span><span>用一句话告诉前台：你想订一间房（右下有快捷句可参考）</span>");
     chips([{t:"Bonjour, je voudrais réserver une chambre, s'il vous plaît."},
            {t:"Bonjour, je veux réserver une chambre.",bad:1}]);
   },350);
@@ -615,6 +716,7 @@ function phase1Start(){
   hideIndice();
   say("ai","Pour combien de nuits, et à partir de quelle date ?","住几晚，从哪一天开始？");
   setIndice("pour deux nuits, à partir de demain","（两晚，从明天开始——可换成你的天数）");
+  setGuide("📍 <span class='gnum'>2/6 · Nuits 住几晚</span><span>说完整句：住几晚 + 哪天入住（不要只说数字哦）</span>");
   chips([{t:"Pour deux nuits, à partir de demain."},{t:"Pour une semaine, à partir de lundi."},{t:"Deux."}]);
 }
 function phase1(t,v){
@@ -635,12 +737,14 @@ function phase2Start(){
   hideIndice();
   say("ai","Nous avons des chambres simples à 65 €, des chambres doubles à 95 € avec vue sur la Saône, et des chambres twins à 80 €. Laquelle préférez-vous ?","我们有 65 欧单人间、95 欧索恩河景大床房、80 欧双床房。您想要哪种？");
   setIndice("une chambre simple / double / twin","（单人间 / 大床房 / 双床房）");
+  setGuide("📍 <span class='gnum'>3/6 · Chambre 选房型</span><span>听清三种房型和价格，说出你要哪一种</span>");
   chips([{t:"Je voudrais une chambre simple."},{t:"Je voudrais une chambre double."},{t:"La chambre twin, s'il vous plaît."}]);
 }
 function phase2(t,v){
   if(t.includes("double")){
     say("ai","Excellent choix ! La chambre double avec vue sur la Saône, c'est 95 € la nuit.","（好眼光！河景大床房每晚 95 欧）");
     card("limit","📱 ÉCRAN · 限制卡","💡 Votre budget : 80 € maximum par nuit.","💡 你的预算：每晚最多 80 欧");
+    setGuide("📍 <span class='gnum'>3/6 · 预算限制触发</span><span>95 € 超出预算了——把你的想法亲口告诉前台</span>");
     setTimeout(()=>{
       sys("💡 前台在等你的反应——95 欧超预算了，把你自己的想法告诉她！（卡壳就点 Indice）");
       setIndice("c'est trop cher / ça dépasse mon budget","（太贵了 / 超出我的预算）");
@@ -654,10 +758,12 @@ function phase2(t,v){
     card("limit","📱 ÉCRAN · 限制卡","💡 Vous dormez très mal : vous avez besoin d'une chambre calme, loin de la rue.<br><br>👉 Vous avez deux possibilités — choisissez une solution et dites-la à la réception.","💡 你睡眠浅，需要安静房间。两种解决方式——选一个，亲口告诉前台。",
       [{k:"A",fr:"Est-ce que je peux payer 15 € de plus pour une chambre au troisième étage, côté cour ?",zh:"能加 15 欧换三楼内院房吗？"},
        {k:"B",fr:"Je garde cette chambre, mais est-ce que vous avez des bouchons d'oreilles, s'il vous plaît ?",zh:"我保留这间，但请问有耳塞吗？"}]);
+    setGuide("📍 <span class='gnum'>3/6 · 房间限制触发</span><span>按 📱 卡片在 A / B 里选一个方案，说法语告诉前台</span>");
     S.phase=2.5;return;
   }
   if(t.includes("simple")){
     say("ai","Bien sûr. Il nous reste une chambre simple au troisième étage, côté cour, très calme. 65 € la nuit.","（当然。三楼内院安静单人间，每晚 65 欧）");
+    dismissCards();
     S.done[2]=true;paintSteps();setTimeout(phase3Start,700);return;
   }
   say("ai","Simple, double ou twin ? 🤔","（单人间、大床房还是双床房？）");
@@ -665,8 +771,10 @@ function phase2(t,v){
 /* Phase 2.5 等待反应 */
 function phase2_5(t,v){
   if(t.includes("cher")||t.includes("dépasse")||t.includes("budget")||t.includes("moins")){
+    dismissCards(); /* 预算诉求已说出，限制卡收起 */
     say("ai","Je comprends très bien. Alors, je peux vous proposer la chambre twin à 80 €, ou la chambre simple à 65 €. Qu'est-ce que vous préférez ?","（理解。那我推荐 80 欧双床房或 65 欧单人间，您选哪个？）");
     hideIndice();
+    setGuide("📍 <span class='gnum'>3/6 · 新选项</span><span>前台给出了两个替代房型——选一个完整说出口</span>");
     chips([{t:"La chambre twin, alors."},{t:"La chambre simple, s'il vous plaît."}]);
     return;
   }
@@ -675,9 +783,11 @@ function phase2_5(t,v){
     card("limit","📱 ÉCRAN · 限制卡","💡 Vous dormez très mal : vous avez besoin d'une chambre calme.<br><br>👉 Choisissez une solution et dites-la à la réception.","💡 需要安静房间。选一个方案并说给前台。",
       [{k:"A",fr:"Est-ce que je peux payer 15 € de plus pour une chambre au troisième étage, côté cour ?",zh:"加 15 欧换三楼内院房"},
        {k:"B",fr:"Je garde cette chambre, mais est-ce que vous avez des bouchons d'oreilles ?",zh:"保价格，要耳塞"}]);
+    setGuide("📍 <span class='gnum'>3/6 · 房间限制触发</span><span>一楼临街房 + 你睡眠浅——按 📱 卡片在 A / B 里选，说法语告诉前台</span>");
     return;
   }
   if(t.includes("simple")||(t.includes("moins")&&t.includes("chambre"))){
+    dismissCards();
     say("ai","Très bien ! La chambre simple au troisième étage, côté cour, très calme, 65 € la nuit.","（好！三楼内院安静单人间，65 欧）");
     S.done[2]=true;paintSteps();hideIndice();setTimeout(phase3Start,700);return;
   }
@@ -704,6 +814,7 @@ function aiReactSolution(k){
 function phase3Start(){
   hideIndice();S.phase=3;paintSteps();
   card("limit","📱 ÉCRAN · 限制卡","💡 Votre train part à 8h30 le dernier jour : vous devez quitter l'hôtel à 7h00.","💡 你的火车最后一天 8:30 发车：必须 7:00 离开酒店。");
+  setGuide("📍 <span class='gnum'>4/6 · Départ 早餐安排</span><span>早餐 7:30 才开始、你 7:00 就要走——提出你的请求（Est-ce que je peux…）</span>");
   setTimeout(()=>{
     say("ai","Je prépare votre facture... Ah, un instant — vous partez très tôt le dernier jour ! Dommage : le matin, nous servons un vrai petit-déjeuner français — des croissants, de la confiture, des jus d'orange frais... mais seulement à partir de 7h30.","（我准备账单……哦等等——您最后一天走得很早！可惜：我们的法式早餐——可颂、果酱、鲜橙汁……但 7:30 才开始供应）");
     sys("💭 前台在馋你——早餐这么好，你却吃不上？把你的请求说出来！（卡壳点 Indice）");
@@ -715,16 +826,17 @@ function phase3Start(){
 function phase3(t,v){
   if((t.includes("petit")&&(t.includes("tôt")||t.includes("emporter")||t.includes("avant")))||t.includes("pourrais")){
     say("ai","Pas de problème ! Nous pouvons vous préparer un petit-déjeuner à emporter. Je le mets dans votre chambre la veille ?","（没问题！我们准备打包早餐，前一天晚上放您房间？）");
-    S.pending={mode:"ack",then:()=>{S.phase=4;S.done[3]=true;paintSteps();phase4Start();}};
+    S.pending={mode:"ack",then:()=>{dismissCards();S.phase=4;S.done[3]=true;paintSteps();phase4Start();}};
     return;
   }
   say("ai","Le petit-déjeuner est si bon... 🥐 Vous partez sans manger ? Demandez-moi quelque chose ! 🤔","（早餐这么好……您要饿着走吗？向我提出请求呀！）");
 }
 /* Phase 4 */
 function phase4Start(){
-  hideIndice();
+  hideIndice();dismissCards();
   say("ai","Avant d'enregistrer, récapitulons : vous pouvez me répéter la réservation complète ?","（登记之前对一下：您能把完整预订复述一遍吗？）");
   setIndice("une chambre ... pour ... nuits, avec le petit-déjeuner à emporter, et je pars à 7 heures le dernier jour","（一间……房住……晚，含打包早餐，最后一天 7 点离开）");
+  setGuide("📍 <span class='gnum'>5/6 · Récapituler 复述订单</span><span>一次性复述：房型 + 住几晚 + 打包早餐 + 最后一天几点走（至少含 3 项）</span>");
   chips([{t:"Alors, une chambre simple pour deux nuits, avec le petit-déjeuner à emporter, et je pars à 7 heures le dernier jour."}]);
 }
 function phase4(t,v){
@@ -732,7 +844,9 @@ function phase4(t,v){
   const got=need.filter(n=>n.some(k=>k instanceof RegExp?k.test(t):t.includes(k))).length;
   if(got>=3){
     say("ai","C'est tout à fait ça. Voici votre numéro de réservation : B-4-5-2. Bon séjour à Lyon !","（完全正确！您的预订号 B-452。祝里昂之行愉快！）");
-    S.done[4]=true;S.phase=5;paintSteps();setTimeout(startGamePage,900);return;
+    S.done[4]=true;S.phase=5;paintSteps();
+    setGuide("📍 <span class='gnum'>6/6 · Jeu 大闯关</span><span>订房完成！接下来是三个挑战回合：听描述认图 · 病句医生 · 抢答前台</span>");
+    setTimeout(startGamePage,900);return;
   }
   const idx=need.findIndex(n=>!n.some(k=>k instanceof RegExp?k.test(t):t.includes(k)));
   const miss=["nuits（住几晚）","chambre（房型）","petit-déjeuner（早餐）","7 heures（几点走）"][idx];
@@ -794,10 +908,72 @@ function gameInput(t,v){
     }
   }
 }
+/* ============ 结束态 ============
+   判定条件：S.done[0..5] 全部为 true（订房 5 步 + 大闯关完成/退出）
+   表现形式：步骤条全满金 + 引导条变绿"已完成" + 限制卡/提示全部收起 + 完成结算弹窗（星级/得分/纠错清单） */
 function finish(){
-  say("ai","Et le gagnant est... VOUS ! "+game.points+" points ! Bravo, vous savez maintenant réserver une chambre comme une vraie professionnelle !","（获胜者是……你！"+game.points+" 分！你现在能像专业人士一样订房了！）");
-  sys("✅ 训练完成。得分 "+game.points+" ｜ 纠错跟读 "+S.errors.length+" 处 ｜ 建议复习：条件式 je voudrais · Est-ce que je peux... · pour combien de nuits");
-  chips([]);
+  const score=(typeof GP!=="undefined"&&GP.score)?GP.score:game.points;
+  S.finished=true;S.phase=6;
+  for(let i=0;i<6;i++)S.done[i]=true;paintSteps();
+  dismissCards();hideIndice();chips([]);
+  setGuide("🎉 <span class='gnum'>训练全部完成</span><span>6/6 步全部通过——结算展示后将自动返回首页，重新选择模式</span>",true);
+  say("ai","Et le gagnant est... VOUS ! "+score+" points ! Bravo, vous savez maintenant réserver une chambre comme une vraie professionnelle !","（获胜者是……你！"+score+" 分！你现在能像专业人士一样订房了！）");
+  sys("✅ 训练完成 · 订房 5 步 + 大闯关 3 回合全部通过 ｜ 挑战得分 "+score+"/9 ｜ 纠错跟读 "+S.errors.length+" 处");
+  const stars=score>=8?"⭐⭐⭐":score>=5?"⭐⭐":"⭐";
+  const recap=S.errors.length?("本场被纠错跟读的句子：<br>"+S.errors.map(e=>"· "+e).join("<br>")):"本场零纠错——说得非常干净！";
+  $("corrCard").innerHTML=`<div class="tag" style="background:#e9f5ec;color:#2f7d43;border-color:#bcd9c4">🎉 BRAVO · 训练完成</div>
+    <div class="good">${stars}</div>
+    <div class="why" style="font-size:16px">订房流程 <strong>5/5 步</strong>全部完成 ｜ 大闯关 <strong>${score} / 9</strong> 分<br>${recap}<br><span style="color:#9ca3af;font-size:13.5px">展示结束后将自动返回首页，重新选择「🛎️ 开始订房」或「🎭 娱乐者模式」</span></div>
+    <div id="finCount" style="text-align:center;font-weight:800;color:var(--accent);margin-top:10px">⏳ 10 秒后自动返回首页</div>
+    <button id="finHome" style="display:block;width:100%;margin:8px auto 0;background:var(--accent)">↩ 立即返回首页 · 重新选择模式</button>
+    <button id="finAgain" style="display:block;width:100%;margin:10px auto 0;background:#b4550f">🔁 再来一遍 · 直接重新订房</button>
+    <button id="finHub" style="display:block;width:100%;margin:10px auto 0;background:#2f7d43">🎭 娱乐者模式 · 玩小游戏（留在这里）</button>`;
+  $("overlay").classList.add("show");
+  /* 倒计时：到点自动回首页重选模式；弹窗若已被替换则自动停止 */
+  let n=10;
+  const cd=setInterval(()=>{n--;
+    const el=$("finCount");
+    if(!el){clearInterval(cd);return;}
+    if(n<=0){clearInterval(cd);goHome();}
+    else el.textContent="⏳ "+n+" 秒后自动返回首页";
+  },1000);
+  $("finHome").onclick=()=>{clearInterval(cd);goHome();};
+  $("finAgain").onclick=()=>{clearInterval(cd);resetState();begin();};
+  $("finHub").onclick=()=>{clearInterval(cd);$("overlay").classList.remove("show");showHub();};
+}
+/* 结束后继续输入：保持角色内回应，提醒即将自动返回首页 */
+function postFinish(t,v){
+  say("ai","Tout est prêt, votre chambre vous attend ! 😊 Nous allons bientôt retourner à l'accueil pour recommencer : « COMMENCER » ou « 🎭 », à vous de choisir !","（一切就绪，房间已备好！马上自动回到首页——重新选择「开始订房」或「娱乐者模式」就可以再来一轮）",true);
+}
+/* —— 完成后软重置：把全部状态和 UI 恢复到首次打开时的初始状态 —— */
+function resetState(){
+  gpStopTimer();
+  S.phase=0;S.finished=false;S.fail=0;S.errors.length=0;
+  S.flags={chosen:null};S.pending=null;S.gameQ=0;S.mode="reception";S.game=null;S.catchRound=false;S.twist=0;
+  for(let i=0;i<6;i++)S.done[i]=false;
+  GP.round=0;GP.score=0;GP.sub=0;GP.fails=0;GP.wi=0;GP.di=0;
+  game.round=0;game.points=0;game.wi=0;
+  divertScore=0;divertLog.length=0;
+  clearLog();hideIndice();setGuide("");paintSteps();
+  $("overlay").classList.remove("show");$("corrCard").innerHTML="";
+  $("gamePage").style.display="none";hideHub();
+  dSceneClear();stepsEl.style.display="";$("hubBack").style.display="none";
+  $("say").value="";$("micHint").innerHTML="";
+  $("histPanel").classList.remove("open");
+  $("typeIntroMask").style.display="none";$("typeIntroBox").style.display="none";
+  $("scene").classList.remove("enter");
+}
+/* —— 回首页：软重置 + 从头重播三幕开场（标题渐显 → 绕到立绘 → 模式选择） —— */
+function goHome(){
+  resetState();
+  ovStop();
+  ovPh=0;ovIntro.dataset.ph="0";
+  ovIntro.classList.remove("hidden");ovIntro.style.display="";
+  ovIntro.scrollTop=0;
+  ovIntro.classList.add("lock");
+  ovIntro.classList.remove("play");void ovIntro.offsetWidth;  /* 触发重排以重放标题渐显 */
+  requestAnimationFrame(()=>ovIntro.classList.add("play"));
+  ovT1=setTimeout(()=>ovGo(1),3200);ovT2=setTimeout(()=>ovGo(2),8600);
 }
 
 /* ============ 独立游戏页（Le Grand Jeu · 挑战向） ============
@@ -1030,6 +1206,7 @@ function typeIntro(title,lines,done){
 }
 function showHub(){
   S.game=null;S.mode="divert";S.catchRound=false;
+  setGuide("");
   $("hub").style.display="flex";$("intro").style.display="";$("intro").classList.add("hidden");stepsEl.style.display="none";
   $("hubBack").style.display="inline-block";clearLog();
   $("hubScore").textContent = divertScore>0
@@ -1184,10 +1361,55 @@ function handleCatch(t,v){
   say("ai","Indice : avec le chiffre 3, le mot « personne » prend un « s ». Essayez : « trois personnes ». 🤔","（提示：数字 3 后面 personne 要加 s。试试：trois personnes）",true);
 }
 
+/* ============ 开场序列：标题渐显 → 绕到立绘后方 → 模式选择 ============ */
+const ovIntro=$("intro");
+let ovPh=0,ovT1=null,ovT2=null;
+function ovSet(n){
+  ovPh=n;ovIntro.dataset.ph=n;ovIntro.classList.add("play");
+  if(n>=1)ovIntro.classList.remove("lock");
+}
+function ovGo(n){if(n>ovPh)ovSet(n);}
+function ovStop(){clearTimeout(ovT1);clearTimeout(ovT2);}
+ovIntro.classList.add("lock");
+requestAnimationFrame(()=>ovIntro.classList.add("play"));
+ovT1=setTimeout(()=>ovGo(1),3200);
+ovT2=setTimeout(()=>ovGo(2),8600);
+ovIntro.addEventListener("wheel",e=>{if(ovPh<2){e.preventDefault();ovStop();ovGo(ovPh+1);}},{passive:false});
+ovIntro.addEventListener("click",e=>{if(ovPh<2&&!e.target.closest("button")){ovStop();ovGo(2);}});
+/* 鼠标视差：各层不同深度系数，带缓动 */
+(function(){
+  const P=[[".plx-bg",10],[".plx-fig",24],[".plx-ttl",7],[".plx-copy",12],[".plx-act",14]]
+    .map(([s,k])=>[ovIntro.querySelector(s),k]).filter(([el])=>el);
+  let tx=0,ty=0,cx=0,cy=0;
+  ovIntro.addEventListener("mousemove",e=>{
+    const r=ovIntro.getBoundingClientRect();
+    tx=((e.clientX-r.left)/r.width-.5)*2;ty=((e.clientY-r.top)/r.height-.5)*2;
+  });
+  ovIntro.addEventListener("mouseleave",()=>{tx=0;ty=0;});
+  (function loop(){
+    cx+=(tx-cx)*.055;cy+=(ty-cy)*.055;
+    P.forEach(([el,k])=>{el.style.transform="translate3d("+(-cx*k).toFixed(2)+"px,"+(-cy*k*.55).toFixed(2)+"px,0)";});
+    requestAnimationFrame(loop);
+  })();
+})();
+/* MagicUI 悬停按钮：光束沿边框绕行（rAF 驱动 --ba，全浏览器兼容） */
+document.querySelectorAll(".ihb").forEach(b=>{
+  const beam=b.querySelector(".beam");
+  if(!beam)return;
+  let ang=Math.random()*360,raf=null,last=0;
+  function step(t){
+    if(!last)last=t;const dt=Math.min(.05,(t-last)/1000);last=t;
+    ang=(ang+dt*150)%360;beam.style.setProperty("--ba",ang.toFixed(1)+"deg");
+    raf=requestAnimationFrame(step);
+  }
+  b.addEventListener("mouseenter",()=>{if(!raf){last=0;raf=requestAnimationFrame(step);}});
+  b.addEventListener("mouseleave",()=>{if(raf){cancelAnimationFrame(raf);raf=null;}});
+});
+
 /* 接线 */
 $("toggleIntro").onclick=()=>{const p=$("introMore"),b=$("toggleIntro");p.classList.toggle("show");b.textContent=p.classList.contains("show")?"收起详情 ▲":"📖 先了解详情（隐藏设定 · 词汇 · 怎么说话）";};
 $("startD").onclick=()=>{S.mode="divert";showHub();};
-$("backToIntro").onclick=()=>{$("hub").style.display="none";dSceneClear();$("intro").classList.remove("hidden");$("intro").style.display="";stepsEl.style.display="";$("hubBack").style.display="none";S.mode="reception";S.game=null;};
+$("backToIntro").onclick=()=>{$("hub").style.display="none";dSceneClear();$("intro").classList.remove("hidden");$("intro").style.display="";stepsEl.style.display="";$("hubBack").style.display="none";S.mode="reception";S.game=null;ovStop();ovSet(2);setGuide("");};
 $("hubBack").onclick=()=>{showHub();};
 $("start").addEventListener("click",()=>{S.mode="reception";S.game=null;dSceneClear();stepsEl.style.display="";$("hubBack").style.display="none";});
 </script>
