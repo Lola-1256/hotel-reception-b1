@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>À la réception de l'hôtel · 酒店订房 B1 口语训练 · v2.6</title>
+<title>À la réception de l'hôtel · 酒店订房 B1 口语训练 · v2.7</title>
 <style>
 :root{
   --ink:#2b2b2b; --sub:#6b7280; --line:#e5e7eb;
@@ -1210,8 +1210,8 @@ function showHub(){
   $("hub").style.display="flex";$("intro").style.display="";$("intro").classList.add("hidden");stepsEl.style.display="none";
   $("hubBack").style.display="inline-block";clearLog();
   $("hubScore").textContent = divertScore>0
-    ? ("🏆 娱乐者积分："+divertScore+" 分 ｜ 已玩："+divertLog.join("、"))
-    : "🏆 娱乐者积分：0 分（通关任意玩法得 1 分）";
+    ? ("🏆 娱乐者积分："+divertScore+" 分 ｜ 已玩："+divertLog.join("、")+"（三项全通后自动返回首页）")
+    : "🏆 娱乐者积分：0 分（通关任意玩法得 1 分 · 三项全通后自动返回首页）";
   const cards=[
     {ic:"🎲",ti:"盲盒房客",de:"抽一位神秘客人，你当前台——提问摸清 TA 的几晚、房型、特别需求，练「提问」。",fn:startGuest},
     {ic:"🕵️",ti:"酒店小剧本杀",de:"302 房金项链失窃！问出 3 条线索，指认真凶。",fn:startMystery},
@@ -1226,8 +1226,37 @@ function hideHub(){$("hub").style.display="none";}
 function endGame(name,points){
   divertScore+=points;if(!divertLog.includes(name))divertLog.push(name);
   S.game=null;
-  sys("🎭 "+name+" 完成！+"+points+" 分。当前积分 "+divertScore+" ｜ 1.6 秒后回大厅，或点左上「← 大厅」立刻回去。");
-  setTimeout(showHub,1600);
+  if(divertLog.length>=3){ /* 三个玩法全部通关 → 结算卡 + 自动回首页（与订房训练同规则） */
+    sys("🎭 "+name+" 完成！+"+points+" 分 ｜ 🎉 三个玩法全部通关，娱乐者总分 "+divertScore+" 分！");
+    setTimeout(finishDivert,1500);
+  }else{
+    sys("🎭 "+name+" 完成！+"+points+" 分。当前积分 "+divertScore+" ｜ 1.6 秒后回大厅，或点左上「← 大厅」立刻回去。");
+    setTimeout(showHub,1600);
+  }
+}
+/* —— 娱乐者模式通关结算：星级 + 总分 + 10 秒倒计时自动返回首页（复用 resetState/goHome） —— */
+function finishDivert(){
+  showHub();
+  const stars=divertScore>=5?"⭐⭐⭐":divertScore>=3?"⭐⭐":"⭐";
+  setGuide("🎉 <span class='gnum'>娱乐者模式通关</span><span>三个玩法全部完成——展示后将自动返回首页，重新选择模式</span>",true);
+  $("corrCard").innerHTML=`<div class="tag" style="background:#e9f5ec;color:#2f7d43;border-color:#bcd9c4">🎉 BRAVO · 娱乐者模式通关</div>
+    <div class="good">${stars}</div>
+    <div class="why" style="font-size:16px">🎭 三个玩法全部完成（盲盒房客 · 酒店小剧本杀 · 反转小剧场）<br>娱乐者积分 <strong>${divertScore} 分</strong><br><span style="color:#9ca3af;font-size:13.5px">展示结束后将自动返回首页，重新选择「🛎️ 开始订房」或「🎭 娱乐者模式」</span></div>
+    <div id="finCount" style="text-align:center;font-weight:800;color:var(--accent);margin-top:10px">⏳ 10 秒后自动返回首页</div>
+    <button id="finHome" style="display:block;width:100%;margin:8px auto 0;background:var(--accent)">↩ 立即返回首页 · 重新选择模式</button>
+    <button id="finAgain" style="display:block;width:100%;margin:10px auto 0;background:#b4550f">🔁 再玩一轮 · 小游戏积分清零重来</button>
+    <button id="finBook" style="display:block;width:100%;margin:10px auto 0;background:#2f7d43">🛎️ 直接开始订房训练（留在这里）</button>`;
+  $("overlay").classList.add("show");
+  let n=10;
+  const cd=setInterval(()=>{n--;
+    const el=$("finCount");
+    if(!el){clearInterval(cd);return;}
+    if(n<=0){clearInterval(cd);goHome();}
+    else el.textContent="⏳ "+n+" 秒后自动返回首页";
+  },1000);
+  $("finHome").onclick=()=>{clearInterval(cd);goHome();};
+  $("finAgain").onclick=()=>{clearInterval(cd);divertScore=0;divertLog.length=0;$("overlay").classList.remove("show");$("corrCard").innerHTML="";setGuide("");showHub();};
+  $("finBook").onclick=()=>{clearInterval(cd);resetState();begin();};
 }
 function divertInput(t,v){
   if(S.game==="guest")guestInput(t,v);
