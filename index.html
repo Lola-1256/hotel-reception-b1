@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>À la réception de l'hôtel · 酒店订房 B1 口语训练 · v2.7</title>
+<title>À la réception de l'hôtel · 酒店订房 B1 口语训练 · v2.8</title>
 <style>
 :root{
   --ink:#2b2b2b; --sub:#6b7280; --line:#e5e7eb;
@@ -40,9 +40,8 @@ body{font-family:"Segoe UI","Microsoft YaHei",sans-serif;background:#ece9e2;colo
 #steps .st{flex:1;height:10px;border-radius:99px;background:rgba(255,255,255,.14);transition:background .3s;}
 #steps .st.done{background:#c8a24a;}
 #steps .st.cur{background:#e8cf92;box-shadow:0 0 8px rgba(232,207,146,.45);}
-#hud button{font-size:13px;border:2px solid rgba(226,199,140,.55);color:#f3e3b8;background:rgba(255,255,255,.05);border-radius:99px;padding:5px 14px;cursor:pointer;font-weight:800;}
-#hud button:hover{background:rgba(226,199,140,.16);}
-#hud button.off{border-color:rgba(255,255,255,.18);color:rgba(240,235,222,.38);}
+#hud button{font-size:13px;font-weight:800;}
+#hud button.off{--neon:rgba(240,235,222,.35);}
 /* ---------- 手机弹窗（限制卡，更大） ---------- */
 #cards{position:absolute;top:64px;right:18px;width:330px;max-height:50%;overflow-y:auto;z-index:15;display:flex;flex-direction:column;gap:12px;}
 .card{border-radius:16px;padding:16px 18px;font-size:15.5px;line-height:1.6;box-shadow:0 8px 24px rgba(0,0,0,.2);animation:slidein .45s ease;border:3px solid;}
@@ -115,7 +114,6 @@ body{font-family:"Segoe UI","Microsoft YaHei",sans-serif;background:#ece9e2;colo
 #corrCard .tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:1px;background:var(--accent-soft);color:var(--accent);border:2px solid var(--accent-bd);border-radius:99px;padding:5px 14px;margin-bottom:14px;}
 #corrCard .good{font-size:24px;font-weight:800;color:var(--green);margin:10px 0;}
 #corrCard .why{font-size:15px;color:var(--sub);line-height:1.8;margin-bottom:18px;}
-#corrCard button{border:none;background:var(--green);color:#fff;font-weight:800;border-radius:12px;padding:12px 30px;font-size:16px;cursor:pointer;}
 /* ---------- 开场页：文字渐显 → 绕到立绘后方 → 模式选择（暖象牙白+金调） ---------- */
 #intro{position:absolute;inset:0;z-index:40;background:linear-gradient(165deg,#faf6ee 0%,#f2ebdc 52%,#eadfc6 100%);display:block;overflow-y:auto;}
 #intro.lock{overflow:hidden;}
@@ -153,8 +151,8 @@ body{font-family:"Segoe UI","Microsoft YaHei",sans-serif;background:#ece9e2;colo
 #intro[data-ph="1"] .ov-copy p,#intro[data-ph="2"] .ov-copy p{opacity:1;transform:none;}
 .ov-actions{position:absolute;left:9%;bottom:11%;max-width:430px;width:42%;opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease;pointer-events:none;}
 #intro[data-ph="2"] .ov-actions{opacity:1;transform:none;pointer-events:auto;}
-.ov-actions .ihb{display:block;width:100%;margin-top:14px;}
-.ov-actions .ihb:first-child{margin-top:0;}
+.ov-actions .abtn{display:flex;width:100%;margin-top:14px;}
+.ov-actions .abtn:first-child{margin-top:0;}
 .ov-hint{position:absolute;left:50%;bottom:4.5%;transform:translateX(-50%);z-index:6;font-size:12.5px;letter-spacing:2px;color:#a08a64;opacity:0;transition:opacity .8s ease 1.4s;pointer-events:none;white-space:nowrap;}
 #intro.play .ov-hint{opacity:.85;}
 #intro[data-ph="2"] .ov-hint{opacity:0;transition-delay:0s;}
@@ -167,22 +165,37 @@ body{font-family:"Segoe UI","Microsoft YaHei",sans-serif;background:#ece9e2;colo
 #intro ul{padding-left:22px;}
 #vocab{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
 #vocab span{font-size:13.5px;background:var(--accent-soft);border:2px solid var(--accent-bd);color:var(--accent);border-radius:99px;padding:5px 14px;}
-/* MagicUI InteractiveHoverButton：静止微光 + 悬停边框光束绕行 + 斜向扫光 */
-.ihb{position:relative;overflow:hidden;border-radius:14px;cursor:pointer;font-weight:800;letter-spacing:1px;isolation:isolate;background:var(--accent);color:#fff;border:none;font-size:17px;padding:15px 20px;}
-.ihb:hover{background:#8a5c14;}
-.ihb.ghost{background:rgba(255,255,255,.92);color:var(--accent);border:2px solid var(--accent-bd);}
-.ihb.ghost:hover{background:#fff;}
-.ihb .beam{position:absolute;inset:0;border-radius:inherit;padding:2px;opacity:0;transition:opacity .4s ease;pointer-events:none;
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
-  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
-  background:conic-gradient(from var(--ba,0deg),transparent 0deg 318deg,#fff 342deg,#ffd97a 353deg,transparent 360deg);}
-.ihb:hover .beam{opacity:1;}
-.ihb.ghost .beam{background:conic-gradient(from var(--ba,0deg),transparent 0deg 315deg,var(--accent) 340deg,#e2c78c 352deg,transparent 360deg);}
-.ihb .sweep{position:absolute;inset:0;background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.5) 50%,transparent 58%);transform:translateX(-130%);transition:transform .9s ease;pointer-events:none;}
-.ihb:hover .sweep{transform:translateX(130%);}
-.ihb .idle{position:absolute;top:0;bottom:0;width:60px;background:linear-gradient(105deg,transparent,rgba(255,255,255,.14),transparent);transform:translateX(-160%);animation:ihbIdle 4.6s ease-in-out infinite;pointer-events:none;}
-.ihb.ghost .idle{background:linear-gradient(105deg,transparent,rgba(169,114,28,.10),transparent);}
-@keyframes ihbIdle{0%,55%{transform:translateX(-160%)}85%,100%{transform:translateX(560%)}}
+/* Uiverse loud-chicken-53 霓虹药丸按钮（金色适配版）：透明底+霓虹描边 →
+   hover 中心圆形扩散填满并颜色反转、箭头滑出、药丸收成方角；active 按压回弹 */
+.abtn{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;text-align:center;
+  padding:13px 42px 13px 26px;border:none;background:transparent;border-radius:100px;
+  font-family:inherit;font-size:16px;font-weight:800;letter-spacing:.6px;color:var(--neon,#e8c96a);
+  box-shadow:0 0 0 2px var(--neon,#e8c96a);cursor:pointer;overflow:hidden;
+  transition:all .6s cubic-bezier(.23,1,.32,1);-webkit-tap-highlight-color:transparent;}
+.abtn::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:20px;height:20px;border-radius:50%;
+  background:var(--neon,#e8c96a);transform:translate(-50%,-50%);opacity:0;
+  transition:all .8s cubic-bezier(.23,1,.32,1);}
+.abtn::after{content:"➤";position:absolute;right:15px;top:50%;translate:0 -50%;font-size:13px;z-index:1;
+  transition:all .8s cubic-bezier(.23,1,.32,1);}
+.abtn:hover{border-radius:12px;box-shadow:0 0 0 12px transparent;color:var(--neon-hc,#241a0a);}
+.abtn:hover::before{width:280px;height:280px;opacity:1;}
+.abtn:hover::after{right:-34px;color:var(--neon-hc,#241a0a);}
+.abtn:active{scale:.95;box-shadow:0 0 0 4px var(--neon,#e8c96a);}
+.abtn:disabled{opacity:.45;cursor:default;pointer-events:none;}
+.abtn.sm{padding:6px 30px 6px 14px;font-size:12.5px;letter-spacing:.3px;}
+.abtn.sm::before{width:10px;height:10px;}
+.abtn.sm::after{right:10px;font-size:11px;}
+.abtn.sm:hover::before{width:130px;height:130px;}
+.abtn.sm:hover::after{right:-20px;}
+.abtn.ghost{--neon:#f3e8d0;}   /* 象牙白霓虹：暗场景里的次按钮 */
+.abtn.dark{--neon:#a9721c;--neon-hc:#fdf6e8;}  /* 金棕：浅色背景上的主按钮 */
+.abtn.sand{--neon:#7d6b52;--neon-hc:#fbf5e9;}  /* 暖灰棕：浅色背景上的次按钮 */
+.abtn.wine{--neon:#a34d2e;--neon-hc:#fdf3ea;}  /* 红棕：浅色背景上的强调 */
+.abtn.pine{--neon:#2e7d4f;--neon-hc:#effbf2;}  /* 深绿：浅色背景上的成功 */
+.abtn.deep{--neon:#c8a24a;}    /* 深金：暗背景上的按钮 */
+.abtn.rose{--neon:#e0854a;}    /* 暖橙红 */
+.abtn.mint{--neon:#7fbf95;}    /* 灰绿 */
+@keyframes abFadeIn{to{opacity:1}}
 .hidden{display:none!important;}
 #micHint{font-size:12.5px;color:var(--sub);margin-top:4px;}
 /* 历史面板（暗色玻璃，对齐右列） */
@@ -205,7 +218,8 @@ body{font-family:"Segoe UI","Microsoft YaHei",sans-serif;background:#ece9e2;colo
   #guide{top:11.5%;left:3%;right:3%;max-width:none;font-size:12px;padding:8px 12px;flex-wrap:wrap;}
   #hud{padding:8px 12px;gap:8px;}
   #hud .title{font-size:13px;}
-  #hud button{font-size:11px;padding:4px 9px;}
+  #hud button{font-size:11px;}
+  #hud button.abtn{padding:4px 24px 4px 10px;}
   #steps{display:none;}
   #log{left:3%;right:3%;bottom:calc(2.2% + 158px);max-height:20%;padding:6px 10px;}
   .line.ai,.line.stu{max-width:88%;}
@@ -238,21 +252,23 @@ body{font-family:"Segoe UI","Microsoft YaHei",sans-serif;background:#ece9e2;colo
   #histPanel{bottom:calc(2.2% + 124px);}
 }
 
-/* 娱乐者模式 · 大厅 */
-#hub{position:absolute;inset:0;z-index:40;background:linear-gradient(160deg,#fdfbf7 0%,#f2ede2 100%);display:none;align-items:center;justify-content:center;overflow-y:auto;}
-#hub .box{max-width:820px;width:94%;background:#fff;border-radius:24px;box-shadow:0 14px 60px rgba(0,0,0,.14);padding:40px 44px;}
-#hubScore{font-size:15px;font-weight:800;color:var(--accent);margin:20px 0 6px;padding:10px 16px;background:var(--accent-soft);border-radius:12px;display:inline-block;}
+/* 娱乐者模式 · 大厅（dark neon：深棕黑底 + 金色霓虹卡片，对齐 loud-chicken-53 风格） */
+#hub{position:absolute;inset:0;z-index:40;background:linear-gradient(160deg,#16120d 0%,#261c11 100%);display:none;align-items:center;justify-content:center;overflow-y:auto;}
+#hub .box{max-width:820px;width:94%;background:rgba(30,24,16,.86);backdrop-filter:blur(10px);border:1.5px solid rgba(226,199,140,.28);border-radius:24px;box-shadow:0 18px 70px rgba(0,0,0,.55);padding:40px 44px;}
+#hub h1{font-size:24px;color:#f5ecd8;letter-spacing:.5px;}
+#hub .fr-sub{font-size:14px;color:#c0b396;margin-top:6px;}
+#hubScore{font-size:14.5px;font-weight:800;color:#e8c96a;margin:20px 0 6px;padding:8px 16px;background:rgba(232,201,106,.1);border:1.5px solid rgba(232,201,106,.35);border-radius:99px;display:inline-block;}
 #hubCards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:14px 0 26px;}
-.hubcard{border:3px solid var(--accent-bd);border-radius:18px;padding:18px 20px;cursor:pointer;background:var(--accent-soft);transition:.15s;}
-.hubcard:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(122,92,62,.18);background:#fff;}
+.hubcard{border:2px solid rgba(226,199,140,.35);border-radius:18px;padding:18px 20px;cursor:pointer;background:rgba(255,255,255,.045);transition:all .25s ease;}
+.hubcard:hover{transform:translateY(-3px);border-color:#e8c96a;box-shadow:0 0 0 1px #e8c96a,0 0 30px rgba(232,201,106,.35);background:rgba(232,201,106,.07);}
 /* 娱乐者模式照片背景：隐藏主场景虚化照片层与立绘，由 sc 自身背景图接管 */
 #scene.dmode{background-size:cover;background-position:center 30%;background-repeat:no-repeat;}
 #scene.dmode::before,#scene.dmode::after{display:none;}
 #scene.dmode #clock,#scene.dmode #nameplate,#scene.dmode #sprite{display:none;}
 .hubcard .ic{font-size:34px;}
-.hubcard .ti{font-weight:800;font-size:17px;margin:8px 0 4px;color:var(--ink);}
-.hubcard .de{font-size:13.5px;color:var(--sub);line-height:1.55;}
-#hubBack{display:none;background:#fff;border:2px solid var(--accent-bd);color:var(--accent);border-radius:10px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer;}
+.hubcard .ti{font-weight:800;font-size:17px;margin:8px 0 4px;color:#f5ecd8;}
+.hubcard .de{font-size:13.5px;color:#d0c3a8;line-height:1.55;}
+#hubBack{display:none;}
 /* 逐句引导覆盖层：右下角 + 背景变暗 + 逐句淡入 */
 #typeIntroMask{position:absolute;inset:0;z-index:60;background:rgba(0,0,0,.55);display:none;transition:background .4s;}
 #typeIntroBox{position:absolute;right:5%;bottom:6%;z-index:61;max-width:min(460px,88%);background:rgba(20,16,12,.88);backdrop-filter:blur(8px);border:2px solid rgba(232,201,106,.5);border-radius:18px;padding:22px 24px;color:#f5ecd8;box-shadow:0 16px 50px rgba(0,0,0,.55);display:none;}
@@ -260,9 +276,8 @@ body{font-family:"Segoe UI","Microsoft YaHei",sans-serif;background:#ece9e2;colo
 #typeIntroBox .tl-line{font-size:17px;line-height:1.7;margin:8px 0;opacity:0;transform:translateY(8px);transition:opacity .6s ease,transform .6s ease;}
 #typeIntroBox .tl-line.on{opacity:1;transform:none;}
 #typeIntroBox .tl-line .k{color:#ffd97a;font-weight:800;}
-#typeIntroStart{margin-top:16px;display:inline-block;background:#c8a24a;color:#241c0d;border:none;border-radius:12px;padding:11px 24px;font-size:16px;font-weight:800;cursor:pointer;opacity:0;transition:opacity .5s;}
-#typeIntroStart.on{opacity:1;}
-#hubBack:hover{background:var(--accent-soft);}
+#typeIntroStart{margin-top:16px;opacity:0;}
+#typeIntroStart.on{animation:abFadeIn .5s forwards;}
 /* ============ 独立游戏页 ============ */
 #gamePage{position:fixed;inset:0;z-index:70;display:none;flex-direction:column;background:#141210;font-family:inherit;}
 #gpBg{position:absolute;inset:0;background-size:100% auto;background-position:center top;background-repeat:no-repeat;filter:brightness(.55) saturate(.9);transition:background-image .6s;}
@@ -274,7 +289,7 @@ body{font-family:"Segoe UI","Microsoft YaHei",sans-serif;background:#ece9e2;colo
 .gpLamp.cur{background:#c8a24a;border-color:#e8d29a;color:#241c0d;box-shadow:0 0 16px rgba(232,210,154,.7);}
 .gpLamp.ok{background:#2e7d4f;border-color:#5fbf8a;color:#fff;}
 #gpScore{margin-left:auto;font-size:20px;font-weight:900;color:#f3e3b8;text-shadow:0 2px 8px rgba(0,0,0,.6);}
-#gpQuit{background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.35);color:#f0e6d2;border-radius:10px;padding:6px 12px;font-weight:700;cursor:pointer;}
+/* #gpQuit：霓虹小药丸，见 .abtn */
 #gpMain{position:relative;z-index:2;flex:1;display:flex;align-items:center;justify-content:center;padding:10px 18px;}
 #gpPanel{width:min(920px,96%);max-height:100%;overflow-y:auto;background:rgba(24,19,14,.82);backdrop-filter:blur(6px);border:2px solid rgba(200,162,74,.5);border-radius:20px;padding:26px 30px;color:#f0e8d8;box-shadow:0 18px 60px rgba(0,0,0,.6);}
 #gpRoundTag{font-size:13px;font-weight:800;letter-spacing:2px;color:#d8b96a;text-transform:uppercase;margin-bottom:8px;}
@@ -289,7 +304,8 @@ body{font-family:"Segoe UI","Microsoft YaHei",sans-serif;background:#ece9e2;colo
 #gpOpts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px;}
 .gpOpt{border:3px solid rgba(255,255,255,.25);border-radius:14px;overflow:hidden;cursor:pointer;background:#000;aspect-ratio:4/3.2;background-size:100% auto;background-position:center top;transition:.15s;position:relative;}
 .gpOpt.bottom{background-position:center bottom;}
-.gpOpt:hover{transform:translateY(-4px);border-color:#e8c96a;}
+.gpOpt:hover{transform:translateY(-4px);border-color:#e8c96a;box-shadow:0 0 0 2px rgba(232,201,106,.5),0 0 28px rgba(232,201,106,.35);}
+
 .gpOpt.right{border-color:#5fbf8a;box-shadow:0 0 22px rgba(95,191,138,.65);}
 .gpOpt.wrong{border-color:#d05b4a;opacity:.6;}
 .gpOptName{position:absolute;left:0;right:0;bottom:0;background:rgba(10,8,6,.72);font-size:13px;font-weight:700;text-align:center;padding:5px 4px;color:#f0e8d8;}
@@ -303,22 +319,18 @@ body{font-family:"Segoe UI","Microsoft YaHei",sans-serif;background:#ece9e2;colo
 #gpAns{font-size:17px;color:#a8e6c3;margin-top:10px;min-height:22px;font-weight:700;}
 /* 提示：答对/超时后出现，默认收起，点开才看 */
 #gpHint{display:none;margin-top:10px;}
-#gpHintBtn{display:inline-block;background:rgba(232,201,106,.18);color:#f3d98a;border:2px dashed #e8c96a;border-radius:10px;padding:7px 14px;font-size:14.5px;font-weight:800;cursor:pointer;}
-#gpHintBtn:hover{background:rgba(232,201,106,.3);}
+/* #gpHintBtn / #gsend / .gpBtn：霓虹小药丸，见 .abtn */
 #gpHintBody{display:none;margin-top:8px;background:rgba(255,255,255,.08);border-left:3px solid #e8c96a;border-radius:8px;padding:10px 14px;font-size:15px;color:#f0e6d2;line-height:1.6;}
 /* 输入行 */
 #gpInputRow{display:flex;gap:10px;margin-top:16px;}
 #gsay{flex:1;border:2px solid rgba(200,162,74,.6);border-radius:12px;padding:12px 16px;font-size:17px;background:rgba(255,255,255,.95);outline:none;color:#222;}
 #gmic{font-size:20px;padding:10px 16px;border-radius:12px;border:2px solid rgba(200,162,74,.6);background:rgba(255,255,255,.12);cursor:pointer;}
 #gmic.rec{background:#d05b4a;border-color:#ff8f7a;animation:pulse .8s infinite;}
-#gsend{padding:10px 20px;border-radius:12px;border:none;background:#c8a24a;color:#241c0d;font-weight:800;font-size:16px;cursor:pointer;}
 /* 结算 */
 #gpResult{text-align:center;padding:30px 20px;}
 #gpStars{font-size:52px;letter-spacing:6px;margin:10px 0;}
 #gpBigScore{font-size:64px;font-weight:900;color:#f3d98a;text-shadow:0 4px 18px rgba(0,0,0,.6);}
-.gpBtn{margin:20px 8px 0;padding:14px 28px;border-radius:14px;border:none;font-size:17px;font-weight:800;cursor:pointer;}
-#gpReplay{background:#c8a24a;color:#241c0d;}
-#gpHome{background:rgba(255,255,255,.14);color:#f0e6d2;border:2px solid rgba(255,255,255,.4);}
+.gpBtn{margin:20px 8px 0;}
 #gpRecap{margin-top:14px;font-size:14px;color:#cfc3a8;line-height:1.7;}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
 @media(max-width:768px){#gpOpts{grid-template-columns:repeat(2,1fr);}#gpPanel{padding:18px;}#gpPrompt{font-size:18px;}}
@@ -333,10 +345,10 @@ body{font-family:"Segoe UI","Microsoft YaHei",sans-serif;background:#ece9e2;colo
   <div id="hud">
     <div class="title">🏨 À la réception</div>
     <div id="steps"></div>
-    <button id="histBtn">📜 Historique</button>
-    <button id="langBtn">中/FR</button>
-    <button id="ttsBtn">🔊 朗读 ON</button>
-    <button id="hubBack">← 大厅</button>
+    <button id="histBtn" class="abtn sm">📜 Historique</button>
+    <button id="langBtn" class="abtn sm">中/FR</button>
+    <button id="ttsBtn" class="abtn sm">🔊 朗读 ON</button>
+    <button id="hubBack" class="abtn sm">← 大厅</button>
   </div>
   <div id="clock">HÔTEL BELLECOUR · LYON</div>
   <div id="guide"></div>
@@ -375,8 +387,8 @@ body{font-family:"Segoe UI","Microsoft YaHei",sans-serif;background:#ece9e2;colo
       <p>说错了？她会停顿提示你，改对再继续。B1 词汇，边住边学。</p>
     </div></div>
     <div class="plx plx-act"><div class="ov-actions">
-      <button id="start" class="ihb">🛎️ COMMENCER · 开始订房 ➤<span class="beam"></span><span class="sweep"></span><span class="idle"></span></button>
-      <button id="startD" class="ihb ghost">🎭 娱乐者模式 · 游戏化挑战<span class="beam"></span><span class="sweep"></span><span class="idle"></span></button>
+      <button id="start" class="abtn dark">🛎️ COMMENCER · 开始订房</button>
+      <button id="startD" class="abtn sand">🎭 娱乐者模式 · 游戏化挑战</button>
       <button id="toggleIntro" class="moreBtn">📖 先了解详情（隐藏设定 · 词汇 · 怎么说话）</button>
       <div id="introMore" class="introMore">
         <h2>🎯 你的隐藏设定（对话中会以屏幕卡片提醒你）</h2>
@@ -401,7 +413,7 @@ body{font-family:"Segoe UI","Microsoft YaHei",sans-serif;background:#ece9e2;colo
       <div class="fr-sub">同样的 B1 词汇，用玩的方式练——犯错也没压力</div>
       <div id="hubScore"></div>
       <div id="hubCards"></div>
-      <button id="backToIntro" style="background:#fff;border:2px solid var(--accent-bd);color:var(--accent);border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer">← 返回模式选择</button>
+      <button id="backToIntro" class="abtn sm deep">← 返回模式选择</button>
     </div>
   </div>
   <div id="gamePage">
@@ -409,12 +421,12 @@ body{font-family:"Segoe UI","Microsoft YaHei",sans-serif;background:#ece9e2;colo
     <div id="gpTop">
       <div id="gpLamps"><div class="gpLamp">1</div><div class="gpLamp">2</div><div class="gpLamp">3</div></div>
       <div id="gpScore">0 分</div>
-      <button id="gpQuit">✕ Quitter</button>
+      <button id="gpQuit" class="abtn sm ghost">✕ Quitter</button>
     </div>
     <div id="gpMain"><div id="gpPanel"></div></div>
   </div>
   <div id="typeIntroMask"></div>
-  <div id="typeIntroBox"><div class="tl"></div><div class="tl-body"></div><button id="typeIntroStart" type="button">开始 ➤</button></div>
+  <div id="typeIntroBox"><div class="tl"></div><div class="tl-body"></div><button id="typeIntroStart" type="button" class="abtn sm">开始</button></div>
 </div>
 
 <script>
@@ -444,7 +456,7 @@ function speak(fr){
   sprite.classList.add("talk");
   u.onend=()=>sprite.classList.remove("talk");
 }
-$("ttsBtn").onclick=()=>{S.tts=!S.tts;$("ttsBtn").textContent=S.tts?"🔊 朗读 ON":"🔇 朗读 OFF";$("ttsBtn").className=S.tts?"":"off";if(!S.tts&&"speechSynthesis" in window)speechSynthesis.cancel();};
+$("ttsBtn").onclick=()=>{S.tts=!S.tts;$("ttsBtn").textContent=S.tts?"🔊 朗读 ON":"🔇 朗读 OFF";$("ttsBtn").classList.toggle("off",!S.tts);if(!S.tts&&"speechSynthesis" in window)speechSynthesis.cancel();};
 
 /* ============ 录音（语音识别） ============ */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -558,7 +570,7 @@ function showCorrOverlay(goodFr,whyZh){
   $("corrCard").innerHTML=`<div class="tag">🪜 CORRECTION</div>
     <div class="good">${goodFr}</div>
     <div class="why">${whyZh}<br>请用 🎤 把这句话<strong>大声读出来</strong>（跟读），然后点击按钮继续办理 ✅</div>
-    <button id="corrOk">Je répète ! ✓</button>`;
+    <button id="corrOk" class="abtn dark">Je répète ! ✓</button>`;
   $("overlay").classList.add("show");
   speak(goodFr);
   $("corrOk").onclick=()=>{$("overlay").classList.remove("show");const t=S.pending&&S.pending.then;if(t)t();};
@@ -925,9 +937,9 @@ function finish(){
     <div class="good">${stars}</div>
     <div class="why" style="font-size:16px">订房流程 <strong>5/5 步</strong>全部完成 ｜ 大闯关 <strong>${score} / 9</strong> 分<br>${recap}<br><span style="color:#9ca3af;font-size:13.5px">展示结束后将自动返回首页，重新选择「🛎️ 开始订房」或「🎭 娱乐者模式」</span></div>
     <div id="finCount" style="text-align:center;font-weight:800;color:var(--accent);margin-top:10px">⏳ 10 秒后自动返回首页</div>
-    <button id="finHome" style="display:block;width:100%;margin:8px auto 0;background:var(--accent)">↩ 立即返回首页 · 重新选择模式</button>
-    <button id="finAgain" style="display:block;width:100%;margin:10px auto 0;background:#b4550f">🔁 再来一遍 · 直接重新订房</button>
-    <button id="finHub" style="display:block;width:100%;margin:10px auto 0;background:#2f7d43">🎭 娱乐者模式 · 玩小游戏（留在这里）</button>`;
+    <button id="finHome" class="abtn dark" style="display:flex;width:100%;margin:8px auto 0">↩ 立即返回首页 · 重新选择模式</button>
+    <button id="finAgain" class="abtn wine" style="display:flex;width:100%;margin:10px auto 0">🔁 再来一遍 · 直接重新订房</button>
+    <button id="finHub" class="abtn pine" style="display:flex;width:100%;margin:10px auto 0">🎭 娱乐者模式 · 玩小游戏（留在这里）</button>`;
   $("overlay").classList.add("show");
   /* 倒计时：到点自动回首页重选模式；弹窗若已被替换则自动停止 */
   let n=10;
@@ -1064,7 +1076,7 @@ function gpPatientShow(){
     <div id="gpPatient"><div class="stamp" id="gpStamp">❌</div><div class="sick">« ${p.bad.replace(p.sick,"<u>"+p.sick+"</u>")} »</div>
       <div style="font-size:13px;color:#8a6a48;margin-top:6px">病历：${p.why}</div></div>
     <div id="gpAns"></div>
-    <div id="gpInputRow"><input id="gsay" placeholder="Écrivez la phrase guérie… ou 🎤"><button id="gmic">🎤</button><button id="gsend">Soigner ✓</button></div>`);
+    <div id="gpInputRow"><input id="gsay" placeholder="Écrivez la phrase guérie… ou 🎤"><button id="gmic">🎤</button><button id="gsend" class="abtn sm">Soigner ✓</button></div>`);
   gpSpeakEl(null,p.bad);
   gpWireInput(p.check,25,()=>{
     GP.fails++;
@@ -1092,7 +1104,7 @@ function gpDemandShow(){
     <div id="gpDemand">🤵 ${d.d}</div>
     <div id="gpTimerWrap"><div id="gpTimerBar"><div id="gpTimerFill"></div></div><div id="gpTimerNum">22 s</div></div>
     <div id="gpAns"></div>
-    <div id="gpInputRow"><input id="gsay" placeholder="${d.start}… ou 🎤"><button id="gmic">🎤</button><button id="gsend">Demander ➤</button></div>`);
+    <div id="gpInputRow"><input id="gsay" placeholder="${d.start}… ou 🎤"><button id="gmic">🎤</button><button id="gsend" class="abtn sm">Demander</button></div>`);
   gpSpeakEl(null,d.d);
   gpWireInput(d.check,22,()=>{
     $("gpAns").textContent="⏰ Trop tard ! Le client s'impatiente… +0 分，下一问！";speak("Trop tard !");
@@ -1145,7 +1157,7 @@ function gpShowHint(html){
   const ans=$("gpAns");if(!ans)return;
   let w=document.getElementById("gpHint");
   if(!w){w=document.createElement("div");w.id="gpHint";ans.parentNode.insertBefore(w,ans.nextSibling);}
-  w.innerHTML='<button id="gpHintBtn" type="button">💡 看提示</button><div id="gpHintBody">'+html+'</div>';
+  w.innerHTML='<button id="gpHintBtn" type="button" class="abtn sm">💡 看提示</button><div id="gpHintBody">'+html+'</div>';
   w.style.display="block";
   w.querySelector("#gpHintBtn").onclick=()=>{
     const b=w.querySelector("#gpHintBody");
@@ -1164,8 +1176,8 @@ function gpResult(){
     <div id="gpBigScore">${GP.score}<span style="font-size:24px"> / 9</span></div>
     <div style="font-size:17px;margin-top:6px">${GP.score>=9?"Réceptionniste en OR ! 金牌前台！":GP.score>=6?"Très bien ! 很棒！":GP.score>=3?"Pas mal ! 继续练！":"On réessaie ? 再来一次！"}</div>
     <div id="gpRecap">${recap}</div>
-    <button class="gpBtn" id="gpReplay">🔁 Rejouer 再来一局</button>
-    <button class="gpBtn" id="gpHome">🏨 Terminer 回到酒店</button>
+    <button class="gpBtn abtn" id="gpReplay">🔁 Rejouer 再来一局</button>
+    <button class="gpBtn abtn ghost" id="gpHome">🏨 Terminer 回到酒店</button>
   </div>`);
   speak("Et le gagnant est... vous ! "+GP.score+" points !");
   $("gpReplay").onclick=startGamePage;
@@ -1243,9 +1255,9 @@ function finishDivert(){
     <div class="good">${stars}</div>
     <div class="why" style="font-size:16px">🎭 三个玩法全部完成（盲盒房客 · 酒店小剧本杀 · 反转小剧场）<br>娱乐者积分 <strong>${divertScore} 分</strong><br><span style="color:#9ca3af;font-size:13.5px">展示结束后将自动返回首页，重新选择「🛎️ 开始订房」或「🎭 娱乐者模式」</span></div>
     <div id="finCount" style="text-align:center;font-weight:800;color:var(--accent);margin-top:10px">⏳ 10 秒后自动返回首页</div>
-    <button id="finHome" style="display:block;width:100%;margin:8px auto 0;background:var(--accent)">↩ 立即返回首页 · 重新选择模式</button>
-    <button id="finAgain" style="display:block;width:100%;margin:10px auto 0;background:#b4550f">🔁 再玩一轮 · 小游戏积分清零重来</button>
-    <button id="finBook" style="display:block;width:100%;margin:10px auto 0;background:#2f7d43">🛎️ 直接开始订房训练（留在这里）</button>`;
+    <button id="finHome" class="abtn dark" style="display:flex;width:100%;margin:8px auto 0">↩ 立即返回首页 · 重新选择模式</button>
+    <button id="finAgain" class="abtn wine" style="display:flex;width:100%;margin:10px auto 0">🔁 再玩一轮 · 小游戏积分清零重来</button>
+    <button id="finBook" class="abtn pine" style="display:flex;width:100%;margin:10px auto 0">🛎️ 直接开始订房训练（留在这里）</button>`;
   $("overlay").classList.add("show");
   let n=10;
   const cd=setInterval(()=>{n--;
@@ -1421,19 +1433,6 @@ ovIntro.addEventListener("click",e=>{if(ovPh<2&&!e.target.closest("button")){ovS
     requestAnimationFrame(loop);
   })();
 })();
-/* MagicUI 悬停按钮：光束沿边框绕行（rAF 驱动 --ba，全浏览器兼容） */
-document.querySelectorAll(".ihb").forEach(b=>{
-  const beam=b.querySelector(".beam");
-  if(!beam)return;
-  let ang=Math.random()*360,raf=null,last=0;
-  function step(t){
-    if(!last)last=t;const dt=Math.min(.05,(t-last)/1000);last=t;
-    ang=(ang+dt*150)%360;beam.style.setProperty("--ba",ang.toFixed(1)+"deg");
-    raf=requestAnimationFrame(step);
-  }
-  b.addEventListener("mouseenter",()=>{if(!raf){last=0;raf=requestAnimationFrame(step);}});
-  b.addEventListener("mouseleave",()=>{if(raf){cancelAnimationFrame(raf);raf=null;}});
-});
 
 /* 接线 */
 $("toggleIntro").onclick=()=>{const p=$("introMore"),b=$("toggleIntro");p.classList.toggle("show");b.textContent=p.classList.contains("show")?"收起详情 ▲":"📖 先了解详情（隐藏设定 · 词汇 · 怎么说话）";};
